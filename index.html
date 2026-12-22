@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan's 2027 Master Tracker</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js & Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =====================================================================
+       DUAL-THEME ARCHITECTURE (PROFESSIONAL DARK vs PERSONAL BLUSH PINK)
+       ===================================================================== */
+    :root, body[data-theme="pro"] {
+      --bg-base: #090d16;
+      --bg-surface: #0f172a;
+      --bg-card: rgba(19, 28, 49, 0.90);
+      --bg-card-solid: #0f172a;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-text: #34d399;
+      --accent-secondary: #38bdf8;
+      --scroll-track: #090d16;
+      --scroll-thumb: #334155;
+      --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.38);
+      --body-bg-image:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.10), transparent 38%),
+        radial-gradient(circle at 60% 90%, rgba(99, 102, 241, 0.08), transparent 40%),
+        radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+      --body-bg-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+    }
+
+    body[data-theme="personal"] {
+      --bg-base: #fdf2f8;
+      --bg-surface: #fff7fa;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-solid: #ffffff;
+      --border-subtle: #fbcfe8;
+      --border-strong: #f9a8d4;
+      --text-main: #1f1218;
+      --text-muted: #6b4c5a;
+      --accent: #db2777;
+      --accent-hover: #be185d;
+      --accent-soft: #fce7f3;
+      --accent-text: #be185d;
+      --accent-secondary: #ec4899;
+      --scroll-track: #fdf2f8;
+      --scroll-thumb: #f9a8d4;
+      --card-shadow: 0 4px 20px rgba(219, 39, 119, 0.06);
+      --body-bg-image:
+        radial-gradient(circle at 10% 12%, rgba(244, 114, 182, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(251, 207, 232, 0.45), transparent 42%),
+        radial-gradient(circle at 75% 85%, rgba(253, 164, 175, 0.16), transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23db2777' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M40 16 C45 24, 45 32, 40 38 C35 32, 35 24, 40 16 Z'/%3E%3Cpath d='M18 52 C26 50, 32 54, 36 60 C28 62, 22 58, 18 52 Z'/%3E%3Ccircle cx='62' cy='58' r='2' fill='%23db2777' fill-opacity='0.06'/%3E%3C/g%3E%3C/svg%3E");
+      --body-bg-size: 100% 100%, 100% 100%, 100% 100%, 80px 80px;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: var(--body-bg-image);
+      background-size: var(--body-bg-size);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    .t-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(10px);
+    }
+    .t-card-solid {
+      background-color: var(--bg-card-solid);
+      border: 1px solid var(--border-subtle);
+    }
+    .t-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .t-input {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 0.5rem;
+      transition: border-color 0.15s ease;
+    }
+    .t-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .t-btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .t-btn-primary:hover { background-color: var(--accent-hover); }
+    .t-btn-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--border-strong);
+      transition: opacity 0.15s ease;
+    }
+    .t-btn-soft:hover { opacity: 0.9; }
+    .t-btn-ghost {
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .t-btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .t-muted { color: var(--text-muted); }
+    .t-accent { color: var(--accent-text); }
+    .t-border { border-color: var(--border-subtle); }
+
+    /* Tappable Personal Reflection Chips */
+    .chip-btn {
+      padding: 0.4rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+    .chip-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.25);
+    }
+
+    /* Custom Tooltip */
+    #floatingTooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.35;
+      background: #1f1218;
+      color: #fdf2f8;
+      border: 1px solid #be185d;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      max-width: 240px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--scroll-track); }
+    ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 9999px; }
+    input[type="checkbox"], input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+    option { background-color: var(--bg-card-solid); color: var(--text-main); }
+  </style>
+</head>
+<body data-theme="pro" class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- ==================== MOBILE TOP HEADER ==================== -->
+  <header class="lg:hidden sticky top-0 z-30 t-card-solid border-b t-border px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold t-btn-soft">27</div>
+      <div>
+        <h1 class="text-sm font-semibold tracking-tight leading-none">Master Tracker</h1>
+        <p class="text-[11px] t-muted mt-0.5" id="mobileHeaderSub">Professional · 2027</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="p-0.5 rounded-lg t-surface flex items-center text-[11px] font-semibold">
+        <button id="mobSwitchPro" class="px-2 py-1 rounded-md">Pro</button>
+        <button id="mobSwitchPer" class="px-2 py-1 rounded-md">Personal</button>
+      </div>
+      <button id="mobileMenuBtn" class="p-2 rounded-lg t-btn-ghost" aria-label="Open menu">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE DRAWER OVERLAY ==================== -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-68 t-card-solid border-r t-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+    <div class="p-5 flex flex-col h-full overflow-y-auto">
+      <!-- Brand -->
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold t-btn-soft">27</div>
+          <div>
+            <div class="text-sm font-semibold tracking-tight">Aryan's 2027</div>
+            <div class="text-[11px] t-muted">Master Operating System</div>
+          </div>
+        </div>
+        <button id="closeMobileMenuBtn" class="lg:hidden p-1.5 rounded-lg t-muted">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- PROMINENT 2-TAB MODE SWITCHER -->
+      <div class="p-1 rounded-xl t-surface grid grid-cols-2 gap-1 mb-5">
+        <button id="switchProBtn" class="py-2 px-2.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+          <span>Professional</span>
+        </button>
+        <button id="switchPerBtn" class="py-2 px-2.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+          <i data-lucide="flower-2" class="w-3.5 h-3.5"></i>
+          <span>Personal</span>
+        </button>
+      </div>
+
+      <div id="navSectionLabel" class="text-[10px] font-semibold uppercase tracking-widest t-muted px-2 mb-2">
+        Professional Workspace
+      </div>
+
+      <!-- Dynamic Navigation Links -->
+      <nav class="space-y-1 flex-1" id="navLinks"></nav>
+
+      <!-- Footer -->
+      <div class="mt-6 pt-4 border-t t-border space-y-2.5">
+        <div class="flex items-center justify-between px-2 text-xs">
+          <span class="t-muted">Storage</span>
+          <span id="saveStatusBadge" class="inline-flex items-center gap-1.5 font-medium t-accent">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
+            <span id="saveStatusText">Saved</span>
+          </span>
+        </div>
+        <div class="px-2 flex items-center gap-1.5">
+          <button id="cloudSyncPill" class="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-medium t-surface hover:opacity-90 transition-opacity" title="Click to configure Cloud Sync">
+            <span class="inline-flex items-center gap-1.5 truncate">
+              <span id="cloudDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+              <span id="cloudStatusText" class="truncate">Local Only — Setup Sync</span>
+            </span>
+          </button>
+          <button id="sidebarSyncNowBtn" class="hidden p-1.5 rounded-lg t-btn-ghost" title="Sync Now">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="px-2 text-[10px] t-muted opacity-80">22 Dec 2026 – 31 Dec 2027</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-8 max-w-6xl mx-auto w-full pb-20 lg:pb-12">
+    <div id="appView"></div>
+  </main>
+
+  <!-- ==================== FLOATING HEATMAP / PIXEL TOOLTIP ==================== -->
+  <div id="floatingTooltip"></div>
+
+  <!-- ==================== CUSTOM MODAL DIALOG ==================== -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="t-card-solid rounded-xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="modalTitle" class="text-base font-semibold mb-2">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm t-muted mb-6 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="modalCancelBtn" class="px-4 py-2 rounded-lg text-xs font-medium t-btn-ghost">Cancel</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-700 text-white">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-slate-900 text-white border border-slate-700 text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp, deleteApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       0. FIREBASE CLOUD SYNC CONFIGURATION (PASTE YOUR CONFIG HERE FOR GITHUB)
+       ========================================================================= */
+    const MY_FIREBASE_CONFIG = {
+      apiKey: "PASTE_API_KEY",
+      authDomain: "PASTE_AUTH_DOMAIN",
+      projectId: "PASTE_PROJECT_ID",
+      storageBucket: "PASTE_STORAGE_BUCKET",
+      messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+      appId: "PASTE_APP_ID"
+    };
+
+    const CLOUD_CFG_STORAGE_KEY = 'aryan_2027_cloud_cfg_v1';
+    const DEFAULT_SYNC_ROOM = 'aryan-2027-private';
+
+    /* =========================================================================
+       1. CONSTANTS, 375 DATES & 54 WEEKS (22 DEC 2026 – 31 DEC 2027)
+       ========================================================================= */
+    const STORAGE_KEY = 'aryan_2027_master_tracker_v3';
+    const START_DATE = new Date(2026, 11, 22); // 22 Dec 2026
+    const END_DATE   = new Date(2027, 11, 31); // 31 Dec 2027
+    const MONTHS_2027 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+    function toKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDisplayDate(key) {
+      const d = parseKey(key);
+      return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function getRealTodayKey() {
+      const now = new Date();
+      const clamped = now < START_DATE ? START_DATE : (now > END_DATE ? END_DATE : now);
+      return toKey(clamped);
+    }
+
+    // Generate all 375 dates
+    const ALL_DATES = [];
+    for (let d = new Date(START_DATE); d <= END_DATE; d.setDate(d.getDate() + 1)) {
+      ALL_DATES.push(toKey(d));
+    }
+
+    // Generate all 54 weeks starting 22 Dec 2026
+    const ALL_WEEKS = [];
+    {
+      let idx = 1;
+      for (let i = 0; i < ALL_DATES.length; i += 7) {
+        const startKey = ALL_DATES[i];
+        const endKey = ALL_DATES[Math.min(i + 6, ALL_DATES.length - 1)];
+        const sd = parseKey(startKey);
+        const ed = parseKey(endKey);
+        const label = `W${String(idx).padStart(2, '0')} · ${sd.getDate()} ${sd.toLocaleString('en', { month: 'short' })} – ${ed.getDate()} ${ed.toLocaleString('en', { month: 'short' })}`;
+        ALL_WEEKS.push({ id: `W${String(idx).padStart(2, '0')}`, num: idx, startKey, endKey, label, dates: ALL_DATES.slice(i, i + 7) });
+        idx++;
+      }
+    }
+
+    const MOOD_OPTIONS = [
+      { id: 'radiant',  label: 'Radiant',  score: 5, color: '#be185d', bg: '#fce7f3', icon: '✨' },
+      { id: 'good',     label: 'Good',     score: 4, color: '#db2777', bg: '#fbcfe8', icon: '🌸' },
+      { id: 'calm',     label: 'Calm',     score: 4, color: '#ec4899', bg: '#fdf2f8', icon: '🌿' },
+      { id: 'neutral',  label: 'Neutral',  score: 3, color: '#9d174d', bg: '#f3e8ff', icon: '☁️' },
+      { id: 'low',      label: 'Low',      score: 2, color: '#a21caf', bg: '#fae8ff', icon: '🌧️' },
+      { id: 'stressed', label: 'Stressed', score: 1, color: '#881337', bg: '#ffe4e6', icon: '⚡' }
+    ];
+
+    const DEFAULT_MORNING_CHIPS = ['Rested','Groggy','Grateful','Focused','Anxious','Energized','Peaceful','Hydrated','Early Wake','Slow Start'];
+    const DEFAULT_EMOTION_CHIPS = ['Happy','Grateful','Confident','Inspired','Calm','Loved','Proud','Excited','Peaceful','Motivated','Anxious','Overwhelmed','Tired','Lonely','Frustrated','Bored','Stressed','Sad','Restless','Hopeful'];
+    const DEFAULT_PEOPLE_CHIPS  = ['Family','Girlfriend','Close Friends','College Friends','Mentors','Clients','Team','Alone Time','New People','Gym Buddies','Relatives','Online Community'];
+    const DEFAULT_SELFCARE_CHIPS = ['Workout','Walk / Run','Skincare','Grooming','Healthy Meals','3L Water','Reading','Meditation','8h Sleep','Stretching','Sunlight','No Junk Food','Digital Detox','Journaling','Cold Shower','Music / Relax','English Practice','Vitamins'];
+
+    const DEFAULT_HABITS = [
+      { id: 'h1', name: 'Woke up on time' },
+      { id: 'h2', name: 'Exercise / Physical activity' },
+      { id: 'h3', name: 'Skincare & grooming routine' },
+      { id: 'h4', name: 'Ate clean & properly' },
+      { id: 'h5', name: 'Drank sufficient water' },
+      { id: 'h6', name: 'Read or learned something' },
+      { id: 'h7', name: 'Practised English / speaking' },
+      { id: 'h8', name: 'Avoided mindless scrolling' },
+      { id: 'h9', name: 'Evening reflection & journal' }
+    ];
+
+    const DEFAULT_PERSONAL_GOALS = [
+      { id: 'pg1', title: 'Improve physical fitness & physique', deadline: '2027-12-31', progress: 0 },
+      { id: 'pg2', title: 'Build daily discipline & self-control', deadline: '2027-12-31', progress: 0 },
+      { id: 'pg3', title: 'Master English speaking & communication', deadline: '2027-09-30', progress: 0 },
+      { id: 'pg4', title: 'Deepen finance, economics & geopolitics knowledge', deadline: '2027-12-31', progress: 0 },
+      { id: 'pg5', title: 'Maintain strong family & personal relationships', deadline: '2027-12-31', progress: 0 },
+      { id: 'pg6', title: 'Eliminate mindless phone scrolling', deadline: '2027-06-30', progress: 0 }
+    ];
+
+    function createDefaultMonthlyGoals() {
+      const defaults = [
+        [5000,   350, 4,  0, 0, 10000, 90],
+        [15000,  400, 6,  1, 2, 25000, 90],
+        [25000,  400, 8,  1, 4, 45000, 90],
+        [40000,  350, 12, 1, 4, 70000, 90],
+        [50000,  350, 12, 2, 6, 100000, 90],
+        [60000,  350, 14, 2, 6, 140000, 90],
+        [75000,  300, 14, 2, 8, 180000, 90],
+        [90000,  300, 16, 2, 8, 220000, 90],
+        [100000, 300, 16, 2, 8, 260000, 90],
+        [110000, 300, 16, 2, 8, 300000, 90],
+        [120000, 300, 16, 2, 8, 350000, 90],
+        [130000, 300, 16, 2, 8, 400000, 90]
+      ];
+      const obj = {};
+      MONTHS_2027.forEach((m, i) => {
+        obj[m] = {
+          revGoal: defaults[i][0],
+          outreachGoal: defaults[i][1],
+          shortsGoal: defaults[i][2],
+          docGoal: defaults[i][3],
+          animGoal: defaults[i][4],
+          viewsGoal: defaults[i][5],
+          ruleGoal: defaults[i][6]
+        };
+      });
+      return obj;
+    }
+
+    function createDefaultState() {
+      return {
+        lastUpdated: 0,
+        // Professional
+        proDaily: {},       // { 'YYYY-MM-DD': { top3:[{text,cat,done}], tasks:[{id,text,cat,done}], agencyHrs, contentHrs, tradingHrs, outreach, notes } }
+        proWeeks: {},       // { 'W01': { goals:[{id,text,cat,done}], tasks:[{id,text,prio,done}], notes } }
+        crm: [],            // [{ id, name, niche, handle, contactDate, stage, value, payStatus, notes }]
+        content: [],        // [{ id, brand, title, format, date, status, views, likes, comments, revenue }]
+        trades: [],         // [{ id, date, market, instrument, dir, qty, entry, sl, exit, fees, ruleFollowed }]
+        monthlyGoals: createDefaultMonthlyGoals(),
+        finances: [],       // [{ id, date, type:'Expense'|'Saving', category, amount, notes }]
+        // Personal
+        perDaily: {},       // { 'YYYY-MM-DD': { mood, morning:[], emotions:[], people:[], selfCare:[], habits:{}, q1, q2, q3, q4, notes, reviewed } }
+        habits: DEFAULT_HABITS.map(h => ({ ...h })),
+        customChips: { morning: [], emotions: [], people: [], selfCare: [] },
+        perGoals: DEFAULT_PERSONAL_GOALS.map(g => ({ ...g })),
+        weeklyReviews: {},  // { 'W01': { wins, mistake, nextFocus } }
+        monthlyReviews: {}  // { '2027-01': { achievements, improve, notes } }
+      };
+    }
+
+    /* =========================================================================
+       2. STATE, LOCAL STORAGE & FIREBASE CLOUD SYNC ENGINE
+       ========================================================================= */
+    let appState = loadState();
+    let activeMode = 'pro'; // 'pro' | 'personal'
+    let activeView = 'pro-dashboard';
+    let selectedProDate = getRealTodayKey();
+    let selectedProCalMonth = selectedProDate.slice(0, 7);
+    let proDateViewMode = 'calendar'; // 'calendar' | 'list'
+    let selectedWeekId = findWeekForDate(getRealTodayKey());
+    let selectedPerDate = getRealTodayKey();
+    let selectedPerCalMonth = selectedPerDate.slice(0, 7);
+    let perDateViewMode = 'calendar';
+    let selectedHabitMonth = selectedPerDate.slice(0, 7);
+    let heatmapHabitFilter = 'ALL';
+    let moodTimeframe = 'all';
+    let brandChartMetric = 'views';
+    let crmFilterStage = 'ALL';
+    let crmSearch = '';
+    let contentFilterBrand = 'ALL';
+
+    let activeCharts = [];
+    let saveTimer = null;
+    let cloudWriteTimer = null;
+    let cloudUnsubscribe = null;
+    let fbDb = null;
+    let fbDocRef = null;
+    let isCloudConnected = false;
+    let isApplyingRemote = false;
+
+    function findWeekForDate(key) {
+      const found = ALL_WEEKS.find(w => key >= w.startKey && key <= w.endKey);
+      return found ? found.id : 'W01';
+    }
+
+    function getSavedCloudSettings() {
+      try {
+        const raw = localStorage.getItem(CLOUD_CFG_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { config: null, syncId: DEFAULT_SYNC_ROOM };
+    }
+
+    function saveCloudSettings(config, syncId) {
+      localStorage.setItem(CLOUD_CFG_STORAGE_KEY, JSON.stringify({ config, syncId: (syncId || DEFAULT_SYNC_ROOM).trim() }));
+    }
+
+    function isValidFirebaseConfig(cfg) {
+      return Boolean(cfg && cfg.apiKey && cfg.projectId && !String(cfg.apiKey).startsWith('PASTE_'));
+    }
+
+    function resolveActiveFirebaseConfig() {
+      const saved = getSavedCloudSettings();
+      if (isValidFirebaseConfig(saved.config)) return { config: saved.config, syncId: saved.syncId || DEFAULT_SYNC_ROOM, source: 'settings' };
+      if (isValidFirebaseConfig(MY_FIREBASE_CONFIG)) return { config: MY_FIREBASE_CONFIG, syncId: saved.syncId || DEFAULT_SYNC_ROOM, source: 'code' };
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const envCfg = JSON.parse(__firebase_config);
+          if (isValidFirebaseConfig(envCfg)) return { config: envCfg, syncId: saved.syncId || DEFAULT_SYNC_ROOM, source: 'env' };
+        } catch {}
+      }
+      return { config: null, syncId: saved.syncId || DEFAULT_SYNC_ROOM, source: 'none' };
+    }
+
+    function updateCloudUI(state, label) {
+      const dot = document.getElementById('cloudDot');
+      const txt = document.getElementById('cloudStatusText');
+      const syncBtn = document.getElementById('sidebarSyncNowBtn');
+      if (!dot || !txt) return;
+      txt.textContent = label;
+      if (state === 'connected') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        if (syncBtn) syncBtn.classList.remove('hidden');
+      } else if (state === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        if (syncBtn) syncBtn.classList.remove('hidden');
+      } else if (state === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+        if (syncBtn) syncBtn.classList.remove('hidden');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+        if (syncBtn) syncBtn.classList.add('hidden');
+      }
+    }
+
+    async function initCloudSync() {
+      if (cloudUnsubscribe) { cloudUnsubscribe(); cloudUnsubscribe = null; }
+      isCloudConnected = false;
+      fbDb = null;
+      fbDocRef = null;
+
+      const { config, syncId, source } = resolveActiveFirebaseConfig();
+      if (!config) {
+        updateCloudUI('local', 'Local Only — Setup Sync');
+        return;
+      }
+
+      try {
+        updateCloudUI('syncing', 'Connecting Cloud...');
+        for (const existing of getApps()) {
+          await deleteApp(existing);
+        }
+        const app = initializeApp(config);
+        const auth = getAuth(app);
+        fbDb = getFirestore(app);
+
+        if (source === 'env') {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+          fbDocRef = doc(fbDb, 'artifacts', appId, 'public', 'data', 'trackers', syncId);
+        } else {
+          try { await signInAnonymously(auth); } catch {}
+          fbDocRef = doc(fbDb, 'trackers', syncId);
+        }
+
+        cloudUnsubscribe = onSnapshot(fbDocRef, (snap) => {
+          isCloudConnected = true;
+          updateCloudUI('connected', 'Cloud Synced');
+          if (snap.exists()) {
+            const remote = snap.data();
+            const remoteTs = Number(remote.lastUpdated) || 0;
+            const localTs = Number(appState.lastUpdated) || 0;
+            if (remoteTs > localTs) {
+              isApplyingRemote = true;
+              appState = {
+                ...createDefaultState(),
+                ...remote,
+                monthlyGoals: { ...createDefaultMonthlyGoals(), ...(remote.monthlyGoals || {}) },
+                customChips: { morning: [], emotions: [], people: [], selfCare: [], ...(remote.customChips || {}) }
+              };
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
+              isApplyingRemote = false;
+              const activeTag = document.activeElement?.tagName;
+              if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
+                renderApp();
+              }
+            } else if (localTs > remoteTs && localTs > 0) {
+              pushToCloudNow();
+            }
+          } else if ((Number(appState.lastUpdated) || 0) > 0) {
+            pushToCloudNow();
+          }
+        }, (err) => {
+          console.error('Firestore listener error:', err);
+          isCloudConnected = false;
+          updateCloudUI('error', 'Sync Error — Check Rules');
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        isCloudConnected = false;
+        updateCloudUI('error', 'Sync Failed — Check Config');
+      }
+    }
+
+    async function pushToCloudNow() {
+      if (!fbDocRef || isApplyingRemote) return;
+      try {
+        updateCloudUI('syncing', 'Syncing...');
+        await setDoc(fbDocRef, appState);
+        isCloudConnected = true;
+        updateCloudUI('connected', 'Cloud Synced');
+      } catch (err) {
+        console.error('Cloud write error:', err);
+        updateCloudUI('error', 'Sync Error — Offline?');
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...createDefaultState(),
+            ...parsed,
+            monthlyGoals: { ...createDefaultMonthlyGoals(), ...(parsed.monthlyGoals || {}) },
+            customChips: { morning: [], emotions: [], people: [], selfCare: [], ...(parsed.customChips || {}) }
+          };
+        }
+      } catch (err) {
+        console.error('Load state error:', err);
+      }
+      return createDefaultState();
+    }
+
+    function saveState() {
+      if (isApplyingRemote) return;
+      appState.lastUpdated = Date.now();
+      setSaveStatus('Saving...', true);
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          setSaveStatus('Saved', false);
+        } catch (err) {
+          console.error('LocalStorage error:', err);
+          setSaveStatus('Save Error', true);
+        }
+      }, 150);
+
+      if (fbDocRef) {
+        updateCloudUI('syncing', 'Syncing...');
+        clearTimeout(cloudWriteTimer);
+        cloudWriteTimer = setTimeout(() => { pushToCloudNow(); }, 600);
+      }
+    }
+
+    function setSaveStatus(text, saving) {
+      const el = document.getElementById('saveStatusText');
+      if (el) el.textContent = text;
+    }
+
+    /* =========================================================================
+       3. HELPERS, DATA ACCESSORS & UI UTILITIES
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function formatINR(num) {
+      const n = Number(num) || 0;
+      const sign = n < 0 ? '-' : '';
+      return `${sign}₹${Math.abs(Math.round(n)).toLocaleString('en-IN')}`;
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function getProDay(key) {
+      if (!appState.proDaily[key]) {
+        appState.proDaily[key] = {
+          top3: [
+            { text: '', cat: 'Agency', done: false },
+            { text: '', cat: 'Content', done: false },
+            { text: '', cat: 'Trading', done: false }
+          ],
+          tasks: [],
+          agencyHrs: 0,
+          contentHrs: 0,
+          tradingHrs: 0,
+          outreach: 0,
+          notes: ''
+        };
+      }
+      return appState.proDaily[key];
+    }
+
+    function getProWeek(weekId) {
+      if (!appState.proWeeks[weekId]) {
+        appState.proWeeks[weekId] = { goals: [], tasks: [], notes: '' };
+      }
+      return appState.proWeeks[weekId];
+    }
+
+    function getPerDay(key) {
+      if (!appState.perDaily[key]) {
+        appState.perDaily[key] = {
+          mood: '',
+          morning: [],
+          emotions: [],
+          people: [],
+          selfCare: [],
+          habits: {},
+          q1: '', q2: '', q3: '', q4: '',
+          notes: '',
+          reviewed: false
+        };
+      }
+      return appState.perDaily[key];
+    }
+
+    function getProDayProgress(key) {
+      const d = appState.proDaily[key];
+      if (!d) return { done: 0, total: 0, pct: 0 };
+      const top = (d.top3 || []).filter(t => t.text && t.text.trim());
+      const extra = d.tasks || [];
+      const total = top.length + extra.length;
+      const done = top.filter(t => t.done).length + extra.filter(t => t.done).length;
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function getWeekProgress(weekId) {
+      const w = appState.proWeeks[weekId];
+      if (!w) return { done: 0, total: 0, pct: 0 };
+      const total = (w.goals?.length || 0) + (w.tasks?.length || 0);
+      const done = (w.goals?.filter(g => g.done).length || 0) + (w.tasks?.filter(t => t.done).length || 0);
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function getPerHabitPct(key) {
+      const d = appState.perDaily[key];
+      if (!d || !appState.habits.length) return 0;
+      const done = appState.habits.filter(h => d.habits && d.habits[h.id]).length;
+      return Math.round((done / appState.habits.length) * 100);
+    }
+
+    function getHabitStreak(habitId = null) {
+      const todayKey = getRealTodayKey();
+      const idx = ALL_DATES.indexOf(todayKey);
+      let streak = 0;
+      for (let i = idx; i >= 0; i--) {
+        const k = ALL_DATES[i];
+        const d = appState.perDaily[k];
+        let hit = false;
+        if (habitId) {
+          hit = Boolean(d && d.habits && d.habits[habitId]);
+        } else {
+          hit = getPerHabitPct(k) >= 50;
+        }
+        if (hit) streak++;
+        else if (i < idx) break;
+      }
+      return streak;
+    }
+
+    function calcCollectedRev(lead) {
+      const val = Number(lead.value) || 0;
+      if (lead.payStatus === 'Paid') return val;
+      if (lead.payStatus === '50% Advance') return val * 0.5;
+      return 0;
+    }
+
+    function calcTradeMetrics(t) {
+      const qty = Number(t.qty) || 0;
+      const entry = Number(t.entry) || 0;
+      const sl = Number(t.sl) || 0;
+      const exit = Number(t.exit) || 0;
+      const fees = Number(t.fees) || 0;
+      const risk = Math.abs(entry - sl) * qty;
+      const gross = t.dir === 'Short' ? (entry - exit) * qty : (exit - entry) * qty;
+      const pnl = gross - fees;
+      const rMult = risk > 0 ? pnl / risk : 0;
+      return { risk, pnl, rMult };
+    }
+
+    function getMonthShort(dateStr) {
+      if (!dateStr) return '';
+      const d = parseKey(dateStr);
+      return MONTHS_2027[d.getMonth()] || '';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.opacity = '0'; }, 2400);
+    }
+
+    function showConfirmModal(title, message, onConfirm) {
+      const ov = document.getElementById('modalOverlay');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+      const cleanup = () => { ov.classList.add('hidden'); ov.classList.remove('flex'); };
+      document.getElementById('modalCancelBtn').onclick = cleanup;
+      document.getElementById('modalConfirmBtn').onclick = () => { cleanup(); onConfirm(); };
+    }
+
+    function showTooltip(e, html) {
+      const tt = document.getElementById('floatingTooltip');
+      tt.innerHTML = html;
+      tt.style.opacity = '1';
+      tt.style.left = Math.min(e.clientX + 12, window.innerWidth - 250) + 'px';
+      tt.style.top = Math.max(e.clientY - 46, 10) + 'px';
+    }
+    function hideTooltip() {
+      const tt = document.getElementById('floatingTooltip');
+      tt.style.opacity = '0';
+    }
+
+    function destroyCharts() {
+      activeCharts.forEach(c => { try { c.destroy(); } catch {} });
+      activeCharts = [];
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================================
+       4. NAVIGATION & DUAL-THEME SWITCHING
+       ========================================================================= */
+    const PRO_NAV = [
+      { id: 'pro-dashboard', label: 'Pro Dashboard',   icon: 'layout-dashboard' },
+      { id: 'pro-daily',     label: 'Daily Tasks',     icon: 'calendar-check' },
+      { id: 'pro-weekly',    label: 'Weekly Goals',    icon: 'list-checks' },
+      { id: 'pro-crm',       label: 'Agency CRM',      icon: 'users' },
+      { id: 'pro-content',   label: 'Content Hub',     icon: 'clapperboard' },
+      { id: 'pro-trading',   label: 'Trading Journal', icon: 'candlestick-chart' },
+      { id: 'pro-finance',   label: 'Monthly Goals',   icon: 'target' },
+      { id: 'settings',      label: 'Settings & Sync', icon: 'settings' }
+    ];
+
+    const PER_NAV = [
+      { id: 'per-dashboard', label: 'Sanctuary Home',  icon: 'sparkles' },
+      { id: 'per-daily',     label: 'Daily Reflection',icon: 'book-heart' },
+      { id: 'per-mood',      label: 'Mood Dashboard',  icon: 'smile' },
+      { id: 'per-habits',    label: 'Habits & Heatmap',icon: 'grid-3x3' },
+      { id: 'per-goals',     label: 'Personal Goals',  icon: 'compass' },
+      { id: 'per-reviews',   label: 'Reviews',         icon: 'calendar-range' },
+      { id: 'settings',      label: 'Settings & Sync', icon: 'settings' }
+    ];
+
+    function setMode(mode) {
+      activeMode = mode;
+      document.body.setAttribute('data-theme', mode);
+      if (mode === 'pro' && !PRO_NAV.some(n => n.id === activeView)) activeView = 'pro-dashboard';
+      if (mode === 'personal' && !PER_NAV.some(n => n.id === activeView)) activeView = 'per-dashboard';
+      renderApp();
+    }
+
+    function renderSidebar() {
+      const isPro = activeMode === 'pro';
+      document.body.setAttribute('data-theme', activeMode);
+      document.getElementById('mobileHeaderSub').textContent = isPro ? 'Professional · 2027' : 'Personal Sanctuary · 2027';
+      document.getElementById('navSectionLabel').textContent = isPro ? 'Professional Workspace' : 'Personal Sanctuary';
+
+      const swPro = document.getElementById('switchProBtn');
+      const swPer = document.getElementById('switchPerBtn');
+      const mPro  = document.getElementById('mobSwitchPro');
+      const mPer  = document.getElementById('mobSwitchPer');
+
+      swPro.className = `py-2 px-2.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${isPro ? 't-btn-primary shadow-sm' : 't-muted'}`;
+      swPer.className = `py-2 px-2.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${!isPro ? 't-btn-primary shadow-sm' : 't-muted'}`;
+      mPro.className  = `px-2.5 py-1 rounded-md transition-all ${isPro ? 't-btn-primary' : 't-muted'}`;
+      mPer.className  = `px-2.5 py-1 rounded-md transition-all ${!isPro ? 't-btn-primary' : 't-muted'}`;
+
+      const items = isPro ? PRO_NAV : PER_NAV;
+      const nav = document.getElementById('navLinks');
+      nav.innerHTML = items.map(item => {
+        const active = item.id === activeView;
+        return `
+          <button data-nav="${item.id}" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all ${active ? 't-btn-soft font-semibold' : 't-muted hover:opacity-100'}">
+            <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      nav.querySelectorAll('button[data-nav]').forEach(btn => {
+        btn.onclick = () => {
+          activeView = btn.dataset.nav;
+          closeMobileDrawer();
+          renderApp();
+        };
+      });
+    }
+
+    function openMobileDrawer() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobileDrawerBackdrop').classList.remove('hidden');
+    }
+    function closeMobileDrawer() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobileDrawerBackdrop').classList.add('hidden');
+    }
+
+    document.getElementById('switchProBtn').onclick = () => setMode('pro');
+    document.getElementById('switchPerBtn').onclick = () => setMode('personal');
+    document.getElementById('mobSwitchPro').onclick = () => setMode('pro');
+    document.getElementById('mobSwitchPer').onclick = () => setMode('personal');
+    document.getElementById('mobileMenuBtn').onclick = openMobileDrawer;
+    document.getElementById('closeMobileMenuBtn').onclick = closeMobileDrawer;
+    document.getElementById('mobileDrawerBackdrop').onclick = closeMobileDrawer;
+    document.getElementById('cloudSyncPill').onclick = () => { activeView = 'settings'; closeMobileDrawer(); renderApp(); };
+    document.getElementById('sidebarSyncNowBtn').onclick = () => {
+      if (fbDocRef) { pushToCloudNow(); showToast('Synced with Firebase Cloud.'); }
+      else { initCloudSync(); }
+    };
+
+    /* =========================================================================
+       5. PROFESSIONAL VIEW 1: PRO DASHBOARD (6 CHARTS + TODAY'S TASKS)
+       ========================================================================= */
+    function renderProDashboard() {
+      const todayKey = getRealTodayKey();
+      const todayDay = getProDay(todayKey);
+      const totalAgencyRev = appState.crm.reduce((s, l) => s + calcCollectedRev(l), 0);
+      const janAgencyRev = appState.crm.filter(l => getMonthShort(l.contactDate) === 'Jan' || (l.contactDate && l.contactDate.startsWith('2026-12'))).reduce((s, l) => s + calcCollectedRev(l), 0);
+      const janPct = Math.min(100, Math.round((janAgencyRev / 2000) * 100));
+      const activeClients = appState.crm.filter(l => l.stage === 'Active Client').length;
+      const totalViews = appState.content.reduce((s, c) => s + (Number(c.views) || 0), 0);
+      const publishedCount = appState.content.filter(c => c.status === 'Published').length;
+      const tradingPnl = appState.trades.reduce((s, t) => s + calcTradeMetrics(t).pnl, 0);
+      const ruleYes = appState.trades.filter(t => t.ruleFollowed === 'Yes').length;
+      const rulePct = appState.trades.length ? Math.round((ruleYes / appState.trades.length) * 100) : 0;
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <!-- Executive Hero Banner with Inline SVG Skyline & Waveform -->
+          <div class="t-card rounded-2xl p-6 relative overflow-hidden">
+            <svg class="absolute right-0 bottom-0 h-full w-72 opacity-25 pointer-events-none" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="proWave" x1="0" y1="0" x2="320" y2="140" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" stop-opacity="0.8"/>
+                  <stop offset="1" stop-color="#10b981" stop-opacity="0.2"/>
+                </linearGradient>
+              </defs>
+              <rect x="210" y="60" width="18" height="80" rx="2" fill="#1e293b"/>
+              <rect x="234" y="38" width="22" height="102" rx="2" fill="#334155"/>
+              <rect x="262" y="52" width="16" height="88" rx="2" fill="#1e293b"/>
+              <rect x="284" y="24" width="24" height="116" rx="2" fill="#334155"/>
+              <path d="M0 110 Q 50 95, 95 72 T 190 54 T 280 28 T 320 18" stroke="url(#proWave)" stroke-width="3" fill="none"/>
+              <circle cx="95" cy="72" r="4" fill="#38bdf8"/>
+              <circle cx="190" cy="54" r="4" fill="#10b981"/>
+              <circle cx="280" cy="28" r="5" fill="#34d399"/>
+            </svg>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest t-accent font-semibold mb-1">Executive Command Center · ${formatDisplayDate(todayKey)}</p>
+                <h2 class="text-2xl font-bold tracking-tight">Vektor Studioz & Media Operations</h2>
+                <p class="text-xs t-muted mt-1">Agency cashflow, content growth, trading discipline, and daily execution in one dark workspace.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="dashGoDailyBtn" class="px-3.5 py-2 rounded-lg t-btn-primary text-xs font-semibold">Assign Today's Tasks</button>
+                <button id="dashGoCrmBtn" class="px-3.5 py-2 rounded-lg t-btn-ghost text-xs font-medium">+ Add Lead</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Live KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Agency Revenue</p>
+              <p class="text-xl font-bold mt-1 t-accent">${formatINR(totalAgencyRev)}</p>
+              <p class="text-[10px] t-muted mt-1">${activeClients} active clients</p>
+            </div>
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Jan 15 Milestone</p>
+              <p class="text-xl font-bold mt-1">${janPct}%</p>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 mt-2 overflow-hidden">
+                <div class="h-full rounded-full bg-emerald-500" style="width:${janPct}%"></div>
+              </div>
+            </div>
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Total Views</p>
+              <p class="text-xl font-bold mt-1 text-sky-400">${totalViews.toLocaleString('en-IN')}</p>
+              <p class="text-[10px] t-muted mt-1">${publishedCount} published</p>
+            </div>
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Trading Net P&L</p>
+              <p class="text-xl font-bold mt-1 ${tradingPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${formatINR(tradingPnl)}</p>
+              <p class="text-[10px] t-muted mt-1">${appState.trades.length} logged trades</p>
+            </div>
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Trading Discipline</p>
+              <p class="text-xl font-bold mt-1 text-amber-400">${rulePct}%</p>
+              <p class="text-[10px] t-muted mt-1">Rules followed</p>
+            </div>
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Today's Tasks</p>
+              <p class="text-xl font-bold mt-1">${getProDayProgress(todayKey).pct}%</p>
+              <p class="text-[10px] t-muted mt-1">${getProDayProgress(todayKey).done}/${getProDayProgress(todayKey).total} completed</p>
+            </div>
+          </div>
+
+          <!-- Today's Assigned Professional Tasks Quick Widget -->
+          <div class="t-card rounded-xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-sm font-semibold">Today's Assigned Professional Tasks (${formatDisplayDate(todayKey)})</h3>
+                <p class="text-xs t-muted">Quickly check off or assign tasks for today without leaving the dashboard.</p>
+              </div>
+              <form id="quickProTaskForm" class="flex items-center gap-2">
+                <input type="text" id="quickProTaskInp" placeholder="Assign a task for today..." class="t-input px-3 py-1.5 text-xs w-48 sm:w-64" />
+                <select id="quickProTaskCat" class="t-input px-2 py-1.5 text-xs">
+                  <option>Agency</option><option>Content</option><option>Trading</option><option>Admin</option>
+                </select>
+                <button type="submit" class="px-3 py-1.5 rounded-lg t-btn-primary text-xs font-semibold">Add</button>
+              </form>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5" id="dashTodayTasksList">
+              ${(() => {
+                const items = [
+                  ...todayDay.top3.map((t, i) => ({ ...t, isTop3: true, idx: i })).filter(t => t.text.trim()),
+                  ...todayDay.tasks.map(t => ({ ...t, isTop3: false }))
+                ];
+                if (!items.length) return `<div class="sm:col-span-2 text-xs t-muted py-4 text-center t-surface rounded-lg">No professional tasks assigned for today yet. Add one above or open Daily Tasks.</div>`;
+                return items.map(item => `
+                  <label class="flex items-center gap-3 p-2.5 rounded-lg t-surface cursor-pointer">
+                    <input type="checkbox" ${item.done ? 'checked' : ''} data-dash-task="${item.isTop3 ? 'top3-' + item.idx : item.id}" class="w-4 h-4 rounded" />
+                    <span class="text-xs flex-1 ${item.done ? 'line-through t-muted' : ''}">${escapeHtml(item.text)}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full t-btn-soft">${escapeHtml(item.cat || 'Agency')}</span>
+                  </label>
+                `).join('');
+              })()}
+            </div>
+          </div>
+
+          <!-- 6 Interactive Dark-Mode Analytics Charts -->
+          <div class="grid lg:grid-cols-2 gap-5">
+            <div class="t-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold mb-3">Monthly Agency Revenue: Goal vs Actual (₹)</h3>
+              <div class="h-60"><canvas id="chartProRev"></canvas></div>
+            </div>
+            <div class="t-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold mb-3">Monthly Content Views Growth</h3>
+              <div class="h-60"><canvas id="chartProViews"></canvas></div>
+            </div>
+            <div class="t-card rounded-xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-semibold">Performance by Media Brand</h3>
+                <div class="flex gap-1">
+                  <button id="toggleBrandViews" class="px-2.5 py-1 rounded text-[11px] ${brandChartMetric==='views'?'t-btn-primary':'t-btn-ghost'}">Views</button>
+                  <button id="toggleBrandVideos" class="px-2.5 py-1 rounded text-[11px] ${brandChartMetric==='videos'?'t-btn-primary':'t-btn-ghost'}">Videos</button>
+                </div>
+              </div>
+              <div class="h-60"><canvas id="chartProBrands"></canvas></div>
+            </div>
+            <div class="t-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold mb-3">Agency Lead Pipeline Breakdown</h3>
+              <div class="h-60"><canvas id="chartProPipeline"></canvas></div>
+            </div>
+            <div class="t-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold mb-3">Trading Cumulative P&L Equity Curve (₹)</h3>
+              <div class="h-60"><canvas id="chartProEquity"></canvas></div>
+            </div>
+            <div class="t-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold mb-3">Weekly Goals Execution Rate (Last 8 Active Weeks)</h3>
+              <div class="h-60"><canvas id="chartProWeekly"></canvas></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('dashGoDailyBtn').onclick = () => { activeView = 'pro-daily'; renderApp(); };
+      document.getElementById('dashGoCrmBtn').onclick = () => { activeView = 'pro-crm'; renderApp(); };
+      document.getElementById('toggleBrandViews').onclick = () => { brandChartMetric = 'views'; renderProDashboard(); };
+      document.getElementById('toggleBrandVideos').onclick = () => { brandChartMetric = 'videos'; renderProDashboard(); };
+
+      document.getElementById('quickProTaskForm').onsubmit = (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('quickProTaskInp');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        const cat = document.getElementById('quickProTaskCat').value;
+        getProDay(todayKey).tasks.push({ id: uid('pt'), text: txt, cat, done: false });
+        saveState();
+        renderProDashboard();
+      };
+
+      document.querySelectorAll('input[data-dash-task]').forEach(cb => {
+        cb.onchange = () => {
+          const val = cb.dataset.dashTask;
+          const d = getProDay(todayKey);
+          if (val.startsWith('top3-')) {
+            const idx = Number(val.split('-')[1]);
+            d.top3[idx].done = cb.checked;
+          } else {
+            const t = d.tasks.find(x => x.id === val);
+            if (t) t.done = cb.checked;
+          }
+          saveState();
+          renderProDashboard();
+        };
+      });
+
+      buildProCharts();
+    }
+
+    function buildProCharts() {
+      const gridCol = 'rgba(148,163,184,0.12)';
+      const tickCol = '#94a3b8';
+      const commonOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+        scales: {
+          x: { grid: { color: gridCol }, ticks: { color: tickCol, font: { size: 10 } } },
+          y: { grid: { color: gridCol }, ticks: { color: tickCol, font: { size: 10 } } }
+        }
+      };
+
+      // 1. Monthly Agency Revenue Goal vs Actual
+      const revGoals = MONTHS_2027.map(m => Number(appState.monthlyGoals[m]?.revGoal) || 0);
+      const revActuals = MONTHS_2027.map(m => appState.crm.filter(l => getMonthShort(l.contactDate) === m).reduce((s, l) => s + calcCollectedRev(l), 0));
+      activeCharts.push(new Chart(document.getElementById('chartProRev'), {
+        type: 'line',
+        data: {
+          labels: MONTHS_2027,
+          datasets: [
+            { label: 'Goal (₹)', data: revGoals, borderColor: '#64748b', borderDash: [5, 5], tension: 0.3, pointRadius: 2 },
+            { label: 'Actual (₹)', data: revActuals, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.15)', fill: true, tension: 0.3, pointRadius: 3 }
+          ]
+        },
+        options: commonOpts
+      }));
+
+      // 2. Monthly Content Views
+      const viewActuals = MONTHS_2027.map(m => appState.content.filter(c => getMonthShort(c.date) === m).reduce((s, c) => s + (Number(c.views) || 0), 0));
+      activeCharts.push(new Chart(document.getElementById('chartProViews'), {
+        type: 'bar',
+        data: {
+          labels: MONTHS_2027,
+          datasets: [{ label: 'Views', data: viewActuals, backgroundColor: '#38bdf8', borderRadius: 5 }]
+        },
+        options: commonOpts
+      }));
+
+      // 3. Brand Performance
+      const brands = ['Educational Shorts', 'Hindi Documentary', 'Animated IG'];
+      const brandVals = brands.map(b => {
+        const list = appState.content.filter(c => c.brand === b);
+        return brandChartMetric === 'views'
+          ? list.reduce((s, c) => s + (Number(c.views) || 0), 0)
+          : list.filter(c => c.status === 'Published').length;
+      });
+      activeCharts.push(new Chart(document.getElementById('chartProBrands'), {
+        type: 'bar',
+        data: {
+          labels: brands,
+          datasets: [{ label: brandChartMetric === 'views' ? 'Total Views' : 'Published Videos', data: brandVals, backgroundColor: ['#10b981', '#38bdf8', '#a855f7'], borderRadius: 6 }]
+        },
+        options: commonOpts
+      }));
+
+      // 4. Pipeline Doughnut
+      const stages = ['New Lead', 'DM/Email Sent', 'Replied', 'Call Booked', 'Active Client', 'Closed Lost'];
+      const stageCounts = stages.map(st => appState.crm.filter(l => l.stage === st).length);
+      activeCharts.push(new Chart(document.getElementById('chartProPipeline'), {
+        type: 'doughnut',
+        data: {
+          labels: stages,
+          datasets: [{ data: stageCounts, backgroundColor: ['#64748b', '#38bdf8', '#818cf8', '#f59e0b', '#10b981', '#f43f5e'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#cbd5e1', font: { size: 11 } } } } }
+      }));
+
+      // 5. Trading Equity Curve
+      const sortedTrades = [...appState.trades].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      let cum = 0;
+      const eqLabels = sortedTrades.map((t, i) => t.date ? t.date.slice(5) : `#${i + 1}`);
+      const eqData = sortedTrades.map(t => { cum += calcTradeMetrics(t).pnl; return cum; });
+      activeCharts.push(new Chart(document.getElementById('chartProEquity'), {
+        type: 'line',
+        data: {
+          labels: eqLabels.length ? eqLabels : ['Start'],
+          datasets: [{ label: 'Cumulative P&L (₹)', data: eqData.length ? eqData : [0], borderColor: '#34d399', backgroundColor: 'rgba(52,211,153,0.12)', fill: true, tension: 0.25 }]
+        },
+        options: commonOpts
+      }));
+
+      // 6. Weekly Execution Rate
+      const activeWeeks = ALL_WEEKS.filter(w => getWeekProgress(w.id).total > 0).slice(-8);
+      const wSlice = activeWeeks.length ? activeWeeks : ALL_WEEKS.slice(0, 8);
+      activeCharts.push(new Chart(document.getElementById('chartProWeekly'), {
+        type: 'bar',
+        data: {
+          labels: wSlice.map(w => w.id),
+          datasets: [{ label: 'Completion %', data: wSlice.map(w => getWeekProgress(w.id).pct), backgroundColor: '#6366f1', borderRadius: 6 }]
+        },
+        options: { ...commonOpts, scales: { ...commonOpts.scales, y: { ...commonOpts.scales.y, max: 100 } } }
+      }));
+    }
+
+    /* =========================================================================
+       6. PROFESSIONAL VIEW 2: DAILY TASKS (375 DAYS: 22 DEC 2026 – 31 DEC 2027)
+       ========================================================================= */
+    function renderCalendarGrid(monthYm, selectedKey, onSelectFn, statusFn) {
+      const [y, m] = monthYm.split('-').map(Number);
+      const firstDay = new Date(y, m - 1, 1);
+      const lastDay = new Date(y, m, 0);
+      const startPad = firstDay.getDay();
+      let cells = '';
+      for (let i = 0; i < startPad; i++) cells += `<div></div>`;
+      for (let day = 1; day <= lastDay.getDate(); day++) {
+        const key = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const valid = key >= '2026-12-22' && key <= '2027-12-31';
+        const isSel = key === selectedKey;
+        const st = valid ? statusFn(key) : '';
+        cells += `
+          <button ${valid ? `data-cal-date="${key}"` : 'disabled'} class="h-10 rounded-lg text-xs font-medium flex flex-col items-center justify-center transition-all ${!valid ? 'opacity-25 cursor-not-allowed' : (isSel ? 't-btn-primary font-bold ring-2 ring-offset-1 ring-offset-transparent' : 't-surface hover:border-current')}">
+            <span>${day}</span>
+            ${st ? `<span class="w-1.5 h-1.5 rounded-full mt-0.5" style="background:${st}"></span>` : ''}
+          </button>
+        `;
+      }
+      return `
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] t-muted mb-1.5">
+          ${WEEKDAYS.map(w => `<div>${w}</div>`).join('')}
+        </div>
+        <div class="grid grid-cols-7 gap-1.5">${cells}</div>
+      `;
+    }
+
+    function renderProDaily() {
+      const d = getProDay(selectedProDate);
+      const prog = getProDayProgress(selectedProDate);
+      const monthOptions = ['2026-12', ...MONTHS_2027.map((_, i) => `2027-${String(i + 1).padStart(2, '0')}`)];
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b t-border pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest t-accent font-semibold">375-Day Execution Log</p>
+              <h2 class="text-2xl font-bold tracking-tight">Professional Daily Tasks</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="proModeCal" class="px-3 py-1.5 rounded-lg text-xs font-medium ${proDateViewMode==='calendar'?'t-btn-primary':'t-btn-ghost'}">Calendar</button>
+              <button id="proModeList" class="px-3 py-1.5 rounded-lg text-xs font-medium ${proDateViewMode==='list'?'t-btn-primary':'t-btn-ghost'}">All 375 Days</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <!-- Left Date Picker -->
+            <div class="lg:col-span-4 t-card rounded-xl p-4 h-fit">
+              ${proDateViewMode === 'calendar' ? `
+                <div class="flex items-center justify-between mb-3">
+                  <select id="proCalMonthSel" class="t-input px-2.5 py-1.5 text-xs font-semibold">
+                    ${monthOptions.map(ym => `<option value="${ym}" ${ym===selectedProCalMonth?'selected':''}>${ym}</option>`).join('')}
+                  </select>
+                  <button id="proJumpToday" class="text-xs t-accent font-medium">Today</button>
+                </div>
+                ${renderCalendarGrid(selectedProCalMonth, selectedProDate, null, (k) => {
+                  const p = getProDayProgress(k);
+                  if (p.total === 0) return '';
+                  return p.pct === 100 ? '#10b981' : '#38bdf8';
+                })}
+              ` : `
+                <div class="space-y-1.5 max-h-[540px] overflow-y-auto pr-1">
+                  ${ALL_DATES.map(k => {
+                    const p = getProDayProgress(k);
+                    return `
+                      <button data-cal-date="${k}" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs ${k===selectedProDate?'t-btn-primary':'t-surface'}">
+                        <span>${formatDisplayDate(k)}</span>
+                        <span class="text-[11px] opacity-80">${p.total ? `${p.done}/${p.total}` : 'Empty'}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+
+            <!-- Right Daily Editor -->
+            <div class="lg:col-span-8 space-y-5">
+              <div class="t-card rounded-xl p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 class="text-base font-bold">${formatDisplayDate(selectedProDate)}</h3>
+                    <p class="text-xs t-muted">${prog.done} of ${prog.total} tasks completed (${prog.pct}%)</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold t-btn-soft">${prog.pct}% Done</span>
+                </div>
+
+                <!-- Top 3 Priorities -->
+                <div class="space-y-2.5 mb-5">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider t-muted">Top 3 Non-Negotiable Priorities</h4>
+                  ${d.top3.map((item, idx) => `
+                    <div class="flex items-center gap-2.5">
+                      <input type="checkbox" data-pro-top3-cb="${idx}" ${item.done?'checked':''} class="w-4 h-4" />
+                      <input type="text" data-pro-top3-txt="${idx}" value="${escapeHtml(item.text)}" placeholder="Priority #${idx+1}..." class="flex-1 t-input px-3 py-2 text-xs ${item.done?'line-through t-muted':''}" />
+                      <select data-pro-top3-cat="${idx}" class="t-input px-2 py-2 text-xs">
+                        ${['Agency','Content','Trading','Admin'].map(c => `<option ${item.cat===c?'selected':''}>${c}</option>`).join('')}
+                      </select>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Additional Assigned Tasks -->
+                <div class="space-y-2.5 mb-5">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider t-muted">Additional Assigned Tasks</h4>
+                  <form id="addProDayTaskForm" class="flex gap-2">
+                    <input type="text" id="newProDayTaskTxt" placeholder="Add another task for this day..." class="flex-1 t-input px-3 py-2 text-xs" />
+                    <select id="newProDayTaskCat" class="t-input px-2 py-2 text-xs">
+                      <option>Agency</option><option>Content</option><option>Trading</option><option>Admin</option>
+                    </select>
+                    <button type="submit" class="px-3.5 py-2 rounded-lg t-btn-primary text-xs font-semibold">Add</button>
+                  </form>
+                  <div class="space-y-2">
+                    ${d.tasks.map(t => `
+                      <div class="flex items-center gap-2.5 p-2 rounded-lg t-surface">
+                        <input type="checkbox" data-pro-task-cb="${t.id}" ${t.done?'checked':''} class="w-4 h-4" />
+                        <span class="flex-1 text-xs ${t.done?'line-through t-muted':''}">${escapeHtml(t.text)}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full t-btn-soft">${escapeHtml(t.cat)}</span>
+                        <button data-pro-task-del="${t.id}" class="text-rose-400 hover:text-rose-300 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Daily Work Output Metrics -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t t-border">
+                  <div>
+                    <label class="text-[11px] t-muted block mb-1">Outreach Sent</label>
+                    <input type="number" min="0" id="proOutreachInp" value="${d.outreach || 0}" class="w-full t-input px-3 py-1.5 text-xs" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] t-muted block mb-1">Agency Hrs</label>
+                    <input type="number" step="0.5" min="0" id="proAgencyHrsInp" value="${d.agencyHrs || 0}" class="w-full t-input px-3 py-1.5 text-xs" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] t-muted block mb-1">Content Hrs</label>
+                    <input type="number" step="0.5" min="0" id="proContentHrsInp" value="${d.contentHrs || 0}" class="w-full t-input px-3 py-1.5 text-xs" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] t-muted block mb-1">Trading Hrs</label>
+                    <input type="number" step="0.5" min="0" id="proTradingHrsInp" value="${d.tradingHrs || 0}" class="w-full t-input px-3 py-1.5 text-xs" />
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <label class="text-[11px] t-muted block mb-1">Execution Notes / Bottlenecks</label>
+                  <textarea id="proDayNotes" rows="3" placeholder="What moved the needle today?" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(d.notes || '')}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('proModeCal').onclick = () => { proDateViewMode = 'calendar'; renderProDaily(); };
+      document.getElementById('proModeList').onclick = () => { proDateViewMode = 'list'; renderProDaily(); };
+      const mSel = document.getElementById('proCalMonthSel');
+      if (mSel) mSel.onchange = () => { selectedProCalMonth = mSel.value; renderProDaily(); };
+      const jt = document.getElementById('proJumpToday');
+      if (jt) jt.onclick = () => { selectedProDate = getRealTodayKey(); selectedProCalMonth = selectedProDate.slice(0, 7); renderProDaily(); };
+
+      view.querySelectorAll('button[data-cal-date]').forEach(b => {
+        b.onclick = () => { selectedProDate = b.dataset.calDate; selectedProCalMonth = selectedProDate.slice(0, 7); renderProDaily(); };
+      });
+
+      view.querySelectorAll('input[data-pro-top3-cb]').forEach(cb => {
+        cb.onchange = () => { d.top3[Number(cb.dataset.proTop3Cb)].done = cb.checked; saveState(); renderProDaily(); };
+      });
+      view.querySelectorAll('input[data-pro-top3-txt]').forEach(inp => {
+        inp.oninput = () => { d.top3[Number(inp.dataset.proTop3Txt)].text = inp.value; saveState(); };
+      });
+      view.querySelectorAll('select[data-pro-top3-cat]').forEach(sel => {
+        sel.onchange = () => { d.top3[Number(sel.dataset.proTop3Cat)].cat = sel.value; saveState(); };
+      });
+
+      document.getElementById('addProDayTaskForm').onsubmit = (e) => {
+        e.preventDefault();
+        const txt = document.getElementById('newProDayTaskTxt').value.trim();
+        if (!txt) return;
+        d.tasks.push({ id: uid('pt'), text: txt, cat: document.getElementById('newProDayTaskCat').value, done: false });
+        saveState();
+        renderProDaily();
+      };
+      view.querySelectorAll('input[data-pro-task-cb]').forEach(cb => {
+        cb.onchange = () => { const t = d.tasks.find(x => x.id === cb.dataset.proTaskCb); if (t) t.done = cb.checked; saveState(); renderProDaily(); };
+      });
+      view.querySelectorAll('button[data-pro-task-del]').forEach(btn => {
+        btn.onclick = () => { d.tasks = d.tasks.filter(x => x.id !== btn.dataset.proTaskDel); saveState(); renderProDaily(); };
+      });
+
+      document.getElementById('proOutreachInp').oninput = (e) => { d.outreach = Number(e.target.value) || 0; saveState(); };
+      document.getElementById('proAgencyHrsInp').oninput = (e) => { d.agencyHrs = Number(e.target.value) || 0; saveState(); };
+      document.getElementById('proContentHrsInp').oninput = (e) => { d.contentHrs = Number(e.target.value) || 0; saveState(); };
+      document.getElementById('proTradingHrsInp').oninput = (e) => { d.tradingHrs = Number(e.target.value) || 0; saveState(); };
+      document.getElementById('proDayNotes').oninput = (e) => { d.notes = e.target.value; saveState(); };
+    }
+
+    /* =========================================================================
+       7. PROFESSIONAL VIEW 3: WEEKLY TASKS & GOALS (54 WEEKS FROM 22 DEC 2026)
+       ========================================================================= */
+    function renderProWeekly() {
+      const weekMeta = ALL_WEEKS.find(w => w.id === selectedWeekId) || ALL_WEEKS[0];
+      const wIdx = ALL_WEEKS.findIndex(w => w.id === weekMeta.id);
+      const wData = getProWeek(weekMeta.id);
+      const prog = getWeekProgress(weekMeta.id);
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b t-border pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest t-accent font-semibold">54 Weekly Sprints (22 Dec 2026 – 31 Dec 2027)</p>
+              <h2 class="text-2xl font-bold tracking-tight">Weekly Goals & Tasks</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="prevWeekBtn" class="px-3 py-1.5 rounded-lg t-btn-ghost text-xs" ${wIdx<=0?'disabled':''}>← Prev</button>
+              <select id="weekJumpSel" class="t-input px-3 py-1.5 text-xs font-semibold">
+                ${ALL_WEEKS.map(w => `<option value="${w.id}" ${w.id===weekMeta.id?'selected':''}>${w.label}</option>`).join('')}
+              </select>
+              <button id="nextWeekBtn" class="px-3 py-1.5 rounded-lg t-btn-ghost text-xs" ${wIdx>=ALL_WEEKS.length-1?'disabled':''}>Next →</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <!-- 54-Week List -->
+            <div class="lg:col-span-4 t-card rounded-xl p-4 max-h-[560px] overflow-y-auto space-y-1.5">
+              ${ALL_WEEKS.map(w => {
+                const p = getWeekProgress(w.id);
+                return `
+                  <button data-wk="${w.id}" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs ${w.id===weekMeta.id?'t-btn-primary font-semibold':'t-surface'}">
+                    <span class="truncate">${w.label}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/20">${p.total ? p.pct + '%' : '—'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Selected Week Editor -->
+            <div class="lg:col-span-8 space-y-5">
+              <div class="t-card rounded-xl p-5 space-y-5">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-base font-bold">${weekMeta.label}</h3>
+                    <p class="text-xs t-muted">${prog.done}/${prog.total} weekly goals & tasks completed</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold t-btn-soft">${prog.pct}%</span>
+                </div>
+
+                <!-- Weekly Goals -->
+                <div class="space-y-2.5">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider t-muted">Weekly Goals</h4>
+                  <form id="addWkGoalForm" class="flex gap-2">
+                    <input type="text" id="newWkGoalTxt" placeholder="Add a weekly goal (e.g., Send 100 DMs, Close 1 retainer)..." class="flex-1 t-input px-3 py-2 text-xs" />
+                    <select id="newWkGoalCat" class="t-input px-2 py-2 text-xs">
+                      <option>Agency</option><option>Educational Shorts</option><option>Hindi Doc</option><option>Animated IG</option><option>Trading</option>
+                    </select>
+                    <button type="submit" class="px-3.5 py-2 rounded-lg t-btn-primary text-xs font-semibold">Add</button>
+                  </form>
+                  <div class="space-y-2">
+                    ${wData.goals.map(g => `
+                      <div class="flex items-center gap-2.5 p-2.5 rounded-lg t-surface">
+                        <input type="checkbox" data-wg-cb="${g.id}" ${g.done?'checked':''} class="w-4 h-4" />
+                        <span class="flex-1 text-xs ${g.done?'line-through t-muted':''}">${escapeHtml(g.text)}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full t-btn-soft">${escapeHtml(g.cat)}</span>
+                        <button data-wg-del="${g.id}" class="text-rose-400 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </div>
+                    `).join('') || `<p class="text-xs t-muted italic">No goals set for this week yet.</p>`}
+                  </div>
+                </div>
+
+                <!-- Weekly Action Tasks -->
+                <div class="space-y-2.5 pt-4 border-t t-border">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider t-muted">Weekly Action Checklist</h4>
+                  <form id="addWkTaskForm" class="flex gap-2">
+                    <input type="text" id="newWkTaskTxt" placeholder="Add a concrete weekly task..." class="flex-1 t-input px-3 py-2 text-xs" />
+                    <select id="newWkTaskPrio" class="t-input px-2 py-2 text-xs">
+                      <option>High</option><option>Medium</option><option>Low</option>
+                    </select>
+                    <button type="submit" class="px-3.5 py-2 rounded-lg t-btn-primary text-xs font-semibold">Add</button>
+                  </form>
+                  <div class="space-y-2">
+                    ${wData.tasks.map(t => `
+                      <div class="flex items-center gap-2.5 p-2.5 rounded-lg t-surface">
+                        <input type="checkbox" data-wt-cb="${t.id}" ${t.done?'checked':''} class="w-4 h-4" />
+                        <span class="flex-1 text-xs ${t.done?'line-through t-muted':''}">${escapeHtml(t.text)}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full ${t.prio==='High'?'bg-rose-500/20 text-rose-300':'t-btn-ghost'}">${escapeHtml(t.prio)}</span>
+                        <button data-wt-del="${t.id}" class="text-rose-400 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </div>
+                    `).join('') || `<p class="text-xs t-muted italic">No tasks added for this week yet.</p>`}
+                  </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="pt-4 border-t t-border">
+                  <label class="text-[11px] t-muted block mb-1">Weekly Sprint Notes</label>
+                  <textarea id="wkNotesInp" rows="3" placeholder="Key wins, blockers, or adjustments for next week..." class="w-full t-input px-3 py-2 text-xs">${escapeHtml(wData.notes || '')}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('prevWeekBtn').onclick = () => { if (wIdx > 0) { selectedWeekId = ALL_WEEKS[wIdx - 1].id; renderProWeekly(); } };
+      document.getElementById('nextWeekBtn').onclick = () => { if (wIdx < ALL_WEEKS.length - 1) { selectedWeekId = ALL_WEEKS[wIdx + 1].id; renderProWeekly(); } };
+      document.getElementById('weekJumpSel').onchange = (e) => { selectedWeekId = e.target.value; renderProWeekly(); };
+      view.querySelectorAll('button[data-wk]').forEach(b => { b.onclick = () => { selectedWeekId = b.dataset.wk; renderProWeekly(); }; });
+
+      document.getElementById('addWkGoalForm').onsubmit = (e) => {
+        e.preventDefault();
+        const txt = document.getElementById('newWkGoalTxt').value.trim();
+        if (!txt) return;
+        wData.goals.push({ id: uid('wg'), text: txt, cat: document.getElementById('newWkGoalCat').value, done: false });
+        saveState(); renderProWeekly();
+      };
+      document.getElementById('addWkTaskForm').onsubmit = (e) => {
+        e.preventDefault();
+        const txt = document.getElementById('newWkTaskTxt').value.trim();
+        if (!txt) return;
+        wData.tasks.push({ id: uid('wt'), text: txt, prio: document.getElementById('newWkTaskPrio').value, done: false });
+        saveState(); renderProWeekly();
+      };
+      view.querySelectorAll('input[data-wg-cb]').forEach(cb => { cb.onchange = () => { const g = wData.goals.find(x => x.id === cb.dataset.wgCb); if (g) g.done = cb.checked; saveState(); renderProWeekly(); }; });
+      view.querySelectorAll('button[data-wg-del]').forEach(btn => { btn.onclick = () => { wData.goals = wData.goals.filter(x => x.id !== btn.dataset.wgDel); saveState(); renderProWeekly(); }; });
+      view.querySelectorAll('input[data-wt-cb]').forEach(cb => { cb.onchange = () => { const t = wData.tasks.find(x => x.id === cb.dataset.wtCb); if (t) t.done = cb.checked; saveState(); renderProWeekly(); }; });
+      view.querySelectorAll('button[data-wt-del]').forEach(btn => { btn.onclick = () => { wData.tasks = wData.tasks.filter(x => x.id !== btn.dataset.wtDel); saveState(); renderProWeekly(); }; });
+      document.getElementById('wkNotesInp').oninput = (e) => { wData.notes = e.target.value; saveState(); };
+    }
+
+    /* =========================================================================
+       8. PROFESSIONAL VIEW 4: AGENCY CRM (VEKTOR STUDIOZ)
+       ========================================================================= */
+    function renderProCrm() {
+      const stages = ['New Lead', 'DM/Email Sent', 'Follow-Up 1', 'Follow-Up 2', 'Replied', 'Call Booked', 'Active Client', 'Closed Lost'];
+      const filtered = appState.crm.filter(l => {
+        if (crmFilterStage !== 'ALL' && l.stage !== crmFilterStage) return false;
+        if (crmSearch && !`${l.name} ${l.niche} ${l.handle}`.toLowerCase().includes(crmSearch.toLowerCase())) return false;
+        return true;
+      });
+      const totalCollected = appState.crm.reduce((s, l) => s + calcCollectedRev(l), 0);
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b t-border pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest t-accent font-semibold">Vektor Studioz Pipeline</p>
+              <h2 class="text-2xl font-bold tracking-tight">Agency Client CRM</h2>
+            </div>
+            <div class="text-xs t-btn-soft px-3.5 py-2 rounded-lg font-semibold">Collected: ${formatINR(totalCollected)}</div>
+          </div>
+
+          <!-- Add Lead Form -->
+          <form id="addLeadForm" class="t-card rounded-xl p-4 grid sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <input type="text" id="leadName" placeholder="Creator / Brand Name*" required class="t-input px-3 py-2 text-xs" />
+            <select id="leadNiche" class="t-input px-2.5 py-2 text-xs">
+              <option>Finance/Trading</option><option>Business/Coach</option><option>Podcast</option><option>Realtor</option><option>Fitness</option><option>Other</option>
+            </select>
+            <input type="text" id="leadHandle" placeholder="@handle / email" class="t-input px-3 py-2 text-xs" />
+            <input type="date" id="leadDate" value="${getRealTodayKey()}" class="t-input px-2.5 py-2 text-xs" />
+            <input type="number" id="leadValue" placeholder="Deal Value (₹)" class="t-input px-3 py-2 text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-lg t-btn-primary text-xs font-semibold">+ Add Lead</button>
+          </form>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input type="text" id="crmSearchInp" value="${escapeHtml(crmSearch)}" placeholder="Search leads..." class="t-input px-3 py-1.5 text-xs w-52" />
+            <select id="crmStageFilter" class="t-input px-3 py-1.5 text-xs">
+              <option value="ALL">All Stages</option>
+              ${stages.map(s => `<option ${crmFilterStage===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Table -->
+          <div class="t-card rounded-xl overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="t-surface border-b t-border text-[11px] uppercase t-muted">
+                <tr>
+                  <th class="p-3">Creator / Brand</th>
+                  <th class="p-3">Niche</th>
+                  <th class="p-3">Contact Date</th>
+                  <th class="p-3">Stage</th>
+                  <th class="p-3">Deal (₹)</th>
+                  <th class="p-3">Payment</th>
+                  <th class="p-3">Collected</th>
+                  <th class="p-3"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y t-border">
+                ${filtered.map(l => `
+                  <tr>
+                    <td class="p-3 font-medium">
+                      <div>${escapeHtml(l.name)}</div>
+                      <div class="text-[10px] t-muted">${escapeHtml(l.handle || '')}</div>
+                    </td>
+                    <td class="p-3 t-muted">${escapeHtml(l.niche)}</td>
+                    <td class="p-3 t-muted">${escapeHtml(l.contactDate || '')}</td>
+                    <td class="p-3">
+                      <select data-lead-stage="${l.id}" class="t-input px-2 py-1 text-xs">
+                        ${stages.map(s => `<option ${l.stage===s?'selected':''}>${s}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td class="p-3"><input type="number" data-lead-val="${l.id}" value="${l.value || 0}" class="t-input px-2 py-1 text-xs w-24" /></td>
+                    <td class="p-3">
+                      <select data-lead-pay="${l.id}" class="t-input px-2 py-1 text-xs">
+                        ${['Unpaid','50% Advance','Paid'].map(p => `<option ${l.payStatus===p?'selected':''}>${p}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td class="p-3 font-semibold t-accent">${formatINR(calcCollectedRev(l))}</td>
+                    <td class="p-3 text-right">
+                      <button data-lead-del="${l.id}" class="text-rose-400 hover:text-rose-300 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </td>
+                  </tr>
+                `).join('') || `<tr><td colspan="8" class="p-6 text-center t-muted">No leads logged yet. Add your first prospect above.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('addLeadForm').onsubmit = (e) => {
+        e.preventDefault();
+        appState.crm.unshift({
+          id: uid('crm'),
+          name: document.getElementById('leadName').value.trim(),
+          niche: document.getElementById('leadNiche').value,
+          handle: document.getElementById('leadHandle').value.trim(),
+          contactDate: document.getElementById('leadDate').value || getRealTodayKey(),
+          stage: 'DM/Email Sent',
+          value: Number(document.getElementById('leadValue').value) || 0,
+          payStatus: 'Unpaid',
+          notes: ''
+        });
+        saveState(); renderProCrm();
+      };
+      document.getElementById('crmSearchInp').oninput = (e) => { crmSearch = e.target.value; renderProCrm(); };
+      document.getElementById('crmStageFilter').onchange = (e) => { crmFilterStage = e.target.value; renderProCrm(); };
+      view.querySelectorAll('select[data-lead-stage]').forEach(sel => { sel.onchange = () => { const l = appState.crm.find(x => x.id === sel.dataset.leadStage); if (l) l.stage = sel.value; saveState(); renderProCrm(); }; });
+      view.querySelectorAll('input[data-lead-val]').forEach(inp => { inp.onchange = () => { const l = appState.crm.find(x => x.id === inp.dataset.leadVal); if (l) l.value = Number(inp.value) || 0; saveState(); renderProCrm(); }; });
+      view.querySelectorAll('select[data-lead-pay]').forEach(sel => { sel.onchange = () => { const l = appState.crm.find(x => x.id === sel.dataset.leadPay); if (l) l.payStatus = sel.value; saveState(); renderProCrm(); }; });
+      view.querySelectorAll('button[data-lead-del]').forEach(btn => { btn.onclick = () => { appState.crm = appState.crm.filter(x => x.id !== btn.dataset.leadDel); saveState(); renderProCrm(); }; });
+    }
+
+    /* =========================================================================
+       9. PROFESSIONAL VIEW 5: CONTENT HUB (3 MEDIA BRANDS)
+       ========================================================================= */
+    function renderProContent() {
+      const brands = ['Educational Shorts', 'Hindi Documentary', 'Animated IG'];
+      const statuses = ['Idea', 'Researching', 'Scripting', 'Editing', 'Scheduled', 'Published'];
+      const list = appState.content.filter(c => contentFilterBrand === 'ALL' || c.brand === contentFilterBrand);
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b t-border pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest t-accent font-semibold">Owned Media Production</p>
+              <h2 class="text-2xl font-bold tracking-tight">Content Hub</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${['ALL', ...brands].map(b => `<button data-cbrand="${b}" class="px-3 py-1.5 rounded-lg text-xs ${contentFilterBrand===b?'t-btn-primary':'t-btn-ghost'}">${b==='ALL'?'All Brands':b}</button>`).join('')}
+            </div>
+          </div>
+
+          <form id="addContentForm" class="t-card rounded-xl p-4 grid sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <select id="cntBrand" class="t-input px-2.5 py-2 text-xs">${brands.map(b => `<option>${b}</option>`).join('')}</select>
+            <input type="text" id="cntTitle" placeholder="Video / Reel Title*" required class="t-input px-3 py-2 text-xs lg:col-span-2" />
+            <input type="date" id="cntDate" value="${getRealTodayKey()}" class="t-input px-2.5 py-2 text-xs" />
+            <select id="cntStatus" class="t-input px-2.5 py-2 text-xs">${statuses.map(s => `<option>${s}</option>`).join('')}</select>
+            <button type="submit" class="px-4 py-2 rounded-lg t-btn-primary text-xs font-semibold">+ Add Video</button>
+          </form>
+
+          <div class="t-card rounded-xl overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="t-surface border-b t-border text-[11px] uppercase t-muted">
+                <tr>
+                  <th class="p-3">Brand</th>
+                  <th class="p-3">Title</th>
+                  <th class="p-3">Date</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Views</th>
+                  <th class="p-3">Likes</th>
+                  <th class="p-3">Eng %</th>
+                  <th class="p-3">Rev (₹)</th>
+                  <th class="p-3"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y t-border">
+                ${list.map(c => {
+                  const eng = c.views > 0 ? (((Number(c.likes)||0) / Number(c.views)) * 100).toFixed(1) : '0.0';
+                  return `
+                    <tr>
+                      <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] t-btn-soft">${escapeHtml(c.brand)}</span></td>
+                      <td class="p-3 font-medium">${escapeHtml(c.title)}</td>
+                      <td class="p-3 t-muted">${escapeHtml(c.date || '')}</td>
+                      <td class="p-3">
+                        <select data-cnt-stat="${c.id}" class="t-input px-2 py-1 text-xs">
+                          ${statuses.map(s => `<option ${c.status===s?'selected':''}>${s}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="p-3"><input type="number" data-cnt-views="${c.id}" value="${c.views||0}" class="t-input px-2 py-1 text-xs w-20" /></td>
+                      <td class="p-3"><input type="number" data-cnt-likes="${c.id}" value="${c.likes||0}" class="t-input px-2 py-1 text-xs w-20" /></td>
+                      <td class="p-3 text-sky-400 font-semibold">${eng}%</td>
+                      <td class="p-3"><input type="number" data-cnt-rev="${c.id}" value="${c.revenue||0}" class="t-input px-2 py-1 text-xs w-20" /></td>
+                      <td class="p-3 text-right"><button data-cnt-del="${c.id}" class="text-rose-400 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
+                    </tr>
+                  `;
+                }).join('') || `<tr><td colspan="9" class="p-6 text-center t-muted">No videos logged yet. Add your first Short, Documentary, or Animated Reel above.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      view.querySelectorAll('button[data-cbrand]').forEach(b => { b.onclick = () => { contentFilterBrand = b.dataset.cbrand; renderProContent(); }; });
+      document.getElementById('addContentForm').onsubmit = (e) => {
+        e.preventDefault();
+        appState.content.unshift({
+          id: uid('cnt'),
+          brand: document.getElementById('cntBrand').value,
+          title: document.getElementById('cntTitle').value.trim(),
+          date: document.getElementById('cntDate').value || getRealTodayKey(),
+          status: document.getElementById('cntStatus').value,
+          views: 0, likes: 0, comments: 0, revenue: 0
+        });
+        saveState(); renderProContent();
+      };
+      view.querySelectorAll('select[data-cnt-stat]').forEach(s => { s.onchange = () => { const c = appState.content.find(x => x.id === s.dataset.cntStat); if (c) c.status = s.value; saveState(); renderProContent(); }; });
+      view.querySelectorAll('input[data-cnt-views]').forEach(i => { i.onchange = () => { const c = appState.content.find(x => x.id === i.dataset.cntViews); if (c) c.views = Number(i.value) || 0; saveState(); renderProContent(); }; });
+      view.querySelectorAll('input[data-cnt-likes]').forEach(i => { i.onchange = () => { const c = appState.content.find(x => x.id === i.dataset.cntLikes); if (c) c.likes = Number(i.value) || 0; saveState(); renderProContent(); }; });
+      view.querySelectorAll('input[data-cnt-rev]').forEach(i => { i.onchange = () => { const c = appState.content.find(x => x.id === i.dataset.cntRev); if (c) c.revenue = Number(i.value) || 0; saveState(); renderProContent(); }; });
+      view.querySelectorAll('button[data-cnt-del]').forEach(b => { b.onclick = () => { appState.content = appState.content.filter(x => x.id !== b.dataset.cntDel); saveState(); renderProContent(); }; });
+    }
+
+    /* =========================================================================
+       10. PROFESSIONAL VIEW 6: TRADING JOURNAL (SEPARATED FROM BUSINESS)
+       ========================================================================= */
+    function renderProTrading() {
+      const netPnl = appState.trades.reduce((s, t) => s + calcTradeMetrics(t).pnl, 0);
+      const wins = appState.trades.filter(t => calcTradeMetrics(t).pnl > 0).length;
+      const winRate = appState.trades.length ? Math.round((wins / appState.trades.length) * 100) : 0;
+      const ruleYes = appState.trades.filter(t => t.ruleFollowed === 'Yes').length;
+      const rulePct = appState.trades.length ? Math.round((ruleYes / appState.trades.length) * 100) : 0;
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b t-border pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest t-accent font-semibold">Strictly Separated Capital & Risk</p>
+              <h2 class="text-2xl font-bold tracking-tight">Trading Journal</h2>
+            </div>
+            <div class="flex gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-lg t-surface">Net P&L: <strong class="${netPnl>=0?'text-emerald-400':'text-rose-400'}">${formatINR(netPnl)}</strong></span>
+              <span class="px-3 py-1.5 rounded-lg t-surface">Win Rate: <strong>${winRate}%</strong></span>
+              <span class="px-3 py-1.5 rounded-lg t-surface">Discipline: <strong class="text-amber-400">${rulePct}%</strong></span>
+            </div>
+          </div>
+
+          <form id="addTradeForm" class="t-card rounded-xl p-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5">
+            <input type="date" id="trDate" value="${getRealTodayKey()}" class="t-input px-2.5 py-2 text-xs" />
+            <select id="trMarket" class="t-input px-2.5 py-2 text-xs"><option>NSE Equity</option><option>NSE F&O</option><option>Forex</option></select>
+            <input type="text" id="trInst" placeholder="Instrument (e.g. NIFTY)*" required class="t-input px-3 py-2 text-xs" />
+            <select id="trDir" class="t-input px-2.5 py-2 text-xs"><option>Long</option><option>Short</option></select>
+            <input type="number" step="any" id="trQty" placeholder="Qty / Lots*" required class="t-input px-3 py-2 text-xs" />
+            <input type="number" step="any" id="trEntry" placeholder="Entry Price*" required class="t-input px-3 py-2 text-xs" />
+            <input type="number" step="any" id="trSl" placeholder="Stop Loss*" required class="t-input px-3 py-2 text-xs" />
+            <input type="number" step="any" id="trExit" placeholder="Exit Price*" required class="t-input px-3 py-2 text-xs" />
+            <input type="number" step="any" id="trFees" placeholder="Fees (₹)" value="0" class="t-input px-3 py-2 text-xs" />
+            <div class="flex gap-2">
+              <select id="trRule" class="t-input px-2 py-2 text-xs flex-1"><option value="Yes">Rule: Yes</option><option value="No">Rule: No</option></select>
+              <button type="submit" class="px-3.5 py-2 rounded-lg t-btn-primary text-xs font-semibold">Log</button>
+            </div>
+          </form>
+
+          <div class="t-card rounded-xl overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="t-surface border-b t-border text-[11px] uppercase t-muted">
+                <tr>
+                  <th class="p-3">Date</th><th class="p-3">Market</th><th class="p-3">Instrument</th>
+                  <th class="p-3">Dir</th><th class="p-3">Risk (₹)</th><th class="p-3">Net P&L</th>
+                  <th class="p-3">R-Mult</th><th class="p-3">Rule?</th><th class="p-3"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y t-border">
+                ${appState.trades.map(t => {
+                  const m = calcTradeMetrics(t);
+                  return `
+                    <tr>
+                      <td class="p-3 t-muted">${escapeHtml(t.date)}</td>
+                      <td class="p-3">${escapeHtml(t.market)}</td>
+                      <td class="p-3 font-semibold">${escapeHtml(t.instrument)}</td>
+                      <td class="p-3">${escapeHtml(t.dir)}</td>
+                      <td class="p-3 t-muted">${formatINR(m.risk)}</td>
+                      <td class="p-3 font-bold ${m.pnl>=0?'text-emerald-400':'text-rose-400'}">${formatINR(m.pnl)}</td>
+                      <td class="p-3">${m.rMult.toFixed(2)}R</td>
+                      <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] ${t.ruleFollowed==='Yes'?'bg-emerald-500/20 text-emerald-300':'bg-rose-500/20 text-rose-300'}">${t.ruleFollowed}</span></td>
+                      <td class="p-3 text-right"><button data-tr-del="${t.id}" class="text-rose-400 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
+                    </tr>
+                  `;
+                }).join('') || `<tr><td colspan="9" class="p-6 text-center t-muted">No trades logged yet. Maintain strict risk management.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('addTradeForm').onsubmit = (e) => {
+        e.preventDefault();
+        appState.trades.unshift({
+          id: uid('tr'),
+          date: document.getElementById('trDate').value || getRealTodayKey(),
+          market: document.getElementById('trMarket').value,
+          instrument: document.getElementById('trInst').value.trim().toUpperCase(),
+          dir: document.getElementById('trDir').value,
+          qty: Number(document.getElementById('trQty').value) || 0,
+          entry: Number(document.getElementById('trEntry').value) || 0,
+          sl: Number(document.getElementById('trSl').value) || 0,
+          exit: Number(document.getElementById('trExit').value) || 0,
+          fees: Number(document.getElementById('trFees').value) || 0,
+          ruleFollowed: document.getElementById('trRule').value
+        });
+        saveState(); renderProTrading();
+      };
+      view.querySelectorAll('button[data-tr-del]').forEach(b => { b.onclick = () => { appState.trades = appState.trades.filter(x => x.id !== b.dataset.trDel); saveState(); renderProTrading(); }; });
+    }
+
+    /* =========================================================================
+       11. PROFESSIONAL VIEW 7: MONTHLY GOALS & SEPARATED FINANCES
+       ========================================================================= */
+    function renderProFinance() {
+      const totalExp = appState.finances.filter(f => f.type === 'Expense').reduce((s, f) => s + (Number(f.amount)||0), 0);
+      const totalSav = appState.finances.filter(f => f.type === 'Saving').reduce((s, f) => s + (Number(f.amount)||0), 0);
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <div class="border-b t-border pb-4">
+            <p class="text-xs uppercase tracking-widest t-accent font-semibold">Jan – Dec 2027 Targets vs Auto-Actuals</p>
+            <h2 class="text-2xl font-bold tracking-tight">Monthly Goals & Business Finance</h2>
+          </div>
+
+          <div class="t-card rounded-xl overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="t-surface border-b t-border text-[11px] uppercase t-muted">
+                <tr>
+                  <th class="p-3">Month</th>
+                  <th class="p-3">Rev Goal (₹)</th>
+                  <th class="p-3">Rev Actual</th>
+                  <th class="p-3">Views Goal</th>
+                  <th class="p-3">Views Actual</th>
+                  <th class="p-3">Outreach Goal</th>
+                  <th class="p-3">Outreach Actual</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y t-border">
+                ${MONTHS_2027.map(m => {
+                  const g = appState.monthlyGoals[m];
+                  const revAct = appState.crm.filter(l => getMonthShort(l.contactDate) === m).reduce((s, l) => s + calcCollectedRev(l), 0);
+                  const viewsAct = appState.content.filter(c => getMonthShort(c.date) === m).reduce((s, c) => s + (Number(c.views)||0), 0);
+                  const outAct = Object.entries(appState.proDaily).filter(([k]) => getMonthShort(k) === m).reduce((s, [,d]) => s + (Number(d.outreach)||0), 0);
+                  return `
+                    <tr>
+                      <td class="p-3 font-bold">${m}</td>
+                      <td class="p-3"><input type="number" data-mg-rev="${m}" value="${g.revGoal}" class="t-input px-2 py-1 text-xs w-24" /></td>
+                      <td class="p-3 font-semibold t-accent">${formatINR(revAct)}</td>
+                      <td class="p-3"><input type="number" data-mg-views="${m}" value="${g.viewsGoal}" class="t-input px-2 py-1 text-xs w-24" /></td>
+                      <td class="p-3 text-sky-400 font-semibold">${viewsAct.toLocaleString('en-IN')}</td>
+                      <td class="p-3"><input type="number" data-mg-out="${m}" value="${g.outreachGoal}" class="t-input px-2 py-1 text-xs w-20" /></td>
+                      <td class="p-3">${outAct}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Expenses & Savings Ledger -->
+          <div class="t-card rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Expenses & Savings Ledger</h3>
+              <div class="flex gap-3 text-xs">
+                <span>Expenses: <strong class="text-rose-400">${formatINR(totalExp)}</strong></span>
+                <span>Savings: <strong class="text-emerald-400">${formatINR(totalSav)}</strong></span>
+              </div>
+            </div>
+            <form id="addFinForm" class="grid sm:grid-cols-5 gap-2">
+              <input type="date" id="finDate" value="${getRealTodayKey()}" class="t-input px-2.5 py-2 text-xs" />
+              <select id="finType" class="t-input px-2.5 py-2 text-xs"><option>Expense</option><option>Saving</option></select>
+              <input type="text" id="finCat" placeholder="Category (Tools, Food, SIP...)*" required class="t-input px-3 py-2 text-xs" />
+              <input type="number" id="finAmt" placeholder="Amount (₹)*" required class="t-input px-3 py-2 text-xs" />
+              <button type="submit" class="px-3 py-2 rounded-lg t-btn-primary text-xs font-semibold">+ Add</button>
+            </form>
+            <div class="space-y-1.5">
+              ${appState.finances.slice(0, 15).map(f => `
+                <div class="flex items-center justify-between p-2.5 rounded-lg t-surface text-xs">
+                  <span><strong class="${f.type==='Saving'?'text-emerald-400':'text-rose-400'}">${f.type}</strong> · ${escapeHtml(f.category)} <span class="t-muted ml-1">${f.date}</span></span>
+                  <div class="flex items-center gap-3">
+                    <span class="font-semibold">${formatINR(f.amount)}</span>
+                    <button data-fin-del="${f.id}" class="text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>
+              `).join('') || `<p class="text-xs t-muted">No expenses or savings logged yet.</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+
+      view.querySelectorAll('input[data-mg-rev]').forEach(i => { i.onchange = () => { appState.monthlyGoals[i.dataset.mgRev].revGoal = Number(i.value)||0; saveState(); }; });
+      view.querySelectorAll('input[data-mg-views]').forEach(i => { i.onchange = () => { appState.monthlyGoals[i.dataset.mgViews].viewsGoal = Number(i.value)||0; saveState(); }; });
+      view.querySelectorAll('input[data-mg-out]').forEach(i => { i.onchange = () => { appState.monthlyGoals[i.dataset.mgOut].outreachGoal = Number(i.value)||0; saveState(); }; });
+      document.getElementById('addFinForm').onsubmit = (e) => {
+        e.preventDefault();
+        appState.finances.unshift({
+          id: uid('fin'),
+          date: document.getElementById('finDate').value || getRealTodayKey(),
+          type: document.getElementById('finType').value,
+          category: document.getElementById('finCat').value.trim(),
+          amount: Number(document.getElementById('finAmt').value) || 0
+        });
+        saveState(); renderProFinance();
+      };
+      view.querySelectorAll('button[data-fin-del]').forEach(b => { b.onclick = () => { appState.finances = appState.finances.filter(x => x.id !== b.dataset.finDel); saveState(); renderProFinance(); }; });
+    }
+
+    /* =========================================================================
+       12. PERSONAL VIEW 1: PERSONAL SANCTUARY HOME (ZERO TASKS + TREE ARTWORK)
+       ========================================================================= */
+    function renderPerDashboard() {
+      const todayKey = getRealTodayKey();
+      const td = getPerDay(todayKey);
+      const reviewedCount = Object.values(appState.perDaily).filter(d => d.reviewed || d.mood).length;
+      const streak = getHabitStreak();
+      const avgGoalPct = appState.perGoals.length ? Math.round(appState.perGoals.reduce((s, g) => s + (Number(g.progress)||0), 0) / appState.perGoals.length) : 0;
+      const moodObj = MOOD_OPTIONS.find(m => m.id === td.mood);
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <!-- Serene Cherry Blossom Tree Hero Banner -->
+          <div class="t-card rounded-2xl p-6 relative overflow-hidden">
+            <svg class="absolute right-2 bottom-0 h-44 w-56 opacity-90 pointer-events-none" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M120 180 C122 145, 118 115, 128 85 C135 65, 150 52, 165 42" stroke="#831843" stroke-width="7" stroke-linecap="round"/>
+              <path d="M123 125 C105 108, 86 98, 68 88" stroke="#831843" stroke-width="5" stroke-linecap="round"/>
+              <path d="M126 98 C142 90, 158 84, 178 82" stroke="#831843" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="72" cy="80" r="24" fill="#fbcfe8" fill-opacity="0.85"/>
+              <circle cx="100" cy="64" r="30" fill="#f9a8d4" fill-opacity="0.8"/>
+              <circle cx="138" cy="52" r="34" fill="#fbcfe8" fill-opacity="0.9"/>
+              <circle cx="170" cy="66" r="26" fill="#f472b6" fill-opacity="0.65"/>
+              <circle cx="152" cy="86" r="20" fill="#fce7f3" fill-opacity="0.85"/>
+              <circle cx="52" cy="96" r="14" fill="#f9a8d4" fill-opacity="0.7"/>
+              <circle cx="44" cy="130" r="3.5" fill="#ec4899" fill-opacity="0.6"/>
+              <circle cx="88" cy="148" r="2.5" fill="#db2777" fill-opacity="0.5"/>
+              <circle cx="185" cy="120" r="3" fill="#f472b6" fill-opacity="0.6"/>
+            </svg>
+            <div class="relative z-10 max-w-lg">
+              <p class="text-[11px] uppercase tracking-widest t-accent font-semibold mb-1">Personal Sanctuary · ${formatDisplayDate(todayKey)}</p>
+              <h2 class="text-2xl font-bold tracking-tight">Reflect, Breathe & Grow</h2>
+              <p class="text-xs t-muted mt-1 leading-relaxed">No tasks or work pressure here—just your daily moods, emotions, meaningful connections, self-care, and personal habits.</p>
+              <div class="flex flex-wrap gap-2.5 mt-4">
+                <button id="perGoTodayBtn" class="px-4 py-2 rounded-lg t-btn-primary text-xs font-semibold">Log Today's Reflection</button>
+                <button id="perGoMoodBtn" class="px-4 py-2 rounded-lg t-btn-soft text-xs font-semibold">Mood Dashboard</button>
+                <button id="perGoHeatBtn" class="px-4 py-2 rounded-lg t-btn-ghost text-xs font-medium">Full-Year Heatmap</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal KPI Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Today's Mood</p>
+              <p class="text-xl font-bold mt-1 t-accent">${moodObj ? `${moodObj.icon} ${moodObj.label}` : 'Not Logged'}</p>
+            </div>
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Today's Habits</p>
+              <p class="text-xl font-bold mt-1">${getPerHabitPct(todayKey)}%</p>
+            </div>
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Habit Streak (≥50%)</p>
+              <p class="text-xl font-bold mt-1 t-accent">${streak} days</p>
+            </div>
+            <div class="t-card rounded-xl p-4">
+              <p class="text-[11px] t-muted">Days Reflected</p>
+              <p class="text-xl font-bold mt-1">${reviewedCount} / 375</p>
+            </div>
+          </div>
+
+          <!-- Quick Today's Mood Tapper + Personal Goals -->
+          <div class="grid lg:grid-cols-2 gap-5">
+            <div class="t-card rounded-xl p-5 space-y-4">
+              <h3 class="text-sm font-semibold">Quick Check-In: How do you feel today?</h3>
+              <div class="grid grid-cols-3 gap-2.5">
+                ${MOOD_OPTIONS.map(m => `
+                  <button data-quick-mood="${m.id}" class="p-3 rounded-xl border text-center transition-all ${td.mood===m.id ? 't-btn-primary border-transparent shadow-sm' : 't-surface hover:border-pink-400'}">
+                    <div class="text-xl mb-1">${m.icon}</div>
+                    <div class="text-xs font-semibold">${m.label}</div>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="text-xs t-muted pt-2 border-t t-border">
+                Self-care logged today: <strong>${td.selfCare.length}</strong> · People connected: <strong>${td.people.length}</strong>
+              </div>
+            </div>
+
+            <div class="t-card rounded-xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">2027 Personal Growth (${avgGoalPct}%)</h3>
+                <button id="perDashGoalsLink" class="text-xs t-accent font-medium">Manage →</button>
+              </div>
+              <div class="space-y-2.5">
+                ${appState.perGoals.slice(0, 5).map(g => `
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="truncate pr-2">${escapeHtml(g.title)}</span>
+                      <span class="font-semibold t-accent">${g.progress}%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-pink-100 overflow-hidden">
+                      <div class="h-full rounded-full bg-pink-600" style="width:${g.progress}%"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('perGoTodayBtn').onclick = () => { selectedPerDate = todayKey; activeView = 'per-daily'; renderApp(); };
+      document.getElementById('perGoMoodBtn').onclick = () => { activeView = 'per-mood'; renderApp(); };
+      document.getElementById('perGoHeatBtn').onclick = () => { activeView = 'per-habits'; renderApp(); };
+      document.getElementById('perDashGoalsLink').onclick = () => { activeView = 'per-goals'; renderApp(); };
+      view.querySelectorAll('button[data-quick-mood]').forEach(btn => {
+        btn.onclick = () => {
+          td.mood = btn.dataset.quickMood;
+          saveState();
+          renderPerDashboard();
+        };
+      });
+    }
+
+    /* =========================================================================
+       13. PERSONAL VIEW 2: DAILY REFLECTION (375 DAYS, TAPPABLE CHIPS)
+       ========================================================================= */
+    function renderChipGroup(title, groupKey, defaultList, selectedList) {
+      const allChips = [...defaultList, ...(appState.customChips[groupKey] || [])];
+      return `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-semibold uppercase tracking-wider t-muted">${title}</h4>
+            <button data-add-chip="${groupKey}" class="text-[11px] t-accent font-semibold hover:underline">+ Custom</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${allChips.map(ch => `
+              <button type="button" data-chip-group="${groupKey}" data-chip-val="${escapeHtml(ch)}" class="chip-btn ${selectedList.includes(ch) ? 'active' : ''}">${escapeHtml(ch)}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPerDaily() {
+      const d = getPerDay(selectedPerDate);
+      const monthOptions = ['2026-12', ...MONTHS_2027.map((_, i) => `2027-${String(i + 1).padStart(2, '0')}`)];
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b t-border pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest t-accent font-semibold">375-Day Sanctuary Journal</p>
+              <h2 class="text-2xl font-bold tracking-tight">Daily Reflection</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="perModeCal" class="px-3 py-1.5 rounded-lg text-xs font-medium ${perDateViewMode==='calendar'?'t-btn-primary':'t-btn-ghost'}">Calendar</button>
+              <button id="perModeList" class="px-3 py-1.5 rounded-lg text-xs font-medium ${perDateViewMode==='list'?'t-btn-primary':'t-btn-ghost'}">All 375 Days</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <!-- Left Calendar / List -->
+            <div class="lg:col-span-4 t-card rounded-xl p-4 h-fit">
+              ${perDateViewMode === 'calendar' ? `
+                <div class="flex items-center justify-between mb-3">
+                  <select id="perCalMonthSel" class="t-input px-2.5 py-1.5 text-xs font-semibold">
+                    ${monthOptions.map(ym => `<option value="${ym}" ${ym===selectedPerCalMonth?'selected':''}>${ym}</option>`).join('')}
+                  </select>
+                  <button id="perJumpToday" class="text-xs t-accent font-medium">Today</button>
+                </div>
+                ${renderCalendarGrid(selectedPerCalMonth, selectedPerDate, null, (k) => {
+                  const entry = appState.perDaily[k];
+                  if (!entry || (!entry.mood && !entry.reviewed)) return '';
+                  const mo = MOOD_OPTIONS.find(m => m.id === entry.mood);
+                  return mo ? mo.color : '#db2777';
+                })}
+              ` : `
+                <div class="space-y-1.5 max-h-[600px] overflow-y-auto pr-1">
+                  ${ALL_DATES.map(k => {
+                    const entry = appState.perDaily[k];
+                    const mo = entry ? MOOD_OPTIONS.find(m => m.id === entry.mood) : null;
+                    return `
+                      <button data-cal-date="${k}" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs ${k===selectedPerDate?'t-btn-primary':'t-surface'}">
+                        <span>${formatDisplayDate(k)}</span>
+                        <span>${mo ? mo.icon : (entry?.reviewed ? '✓' : '—')}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+
+            <!-- Right Reflection Editor -->
+            <div class="lg:col-span-8 space-y-5">
+              <div class="t-card rounded-xl p-5 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b t-border">
+                  <div>
+                    <h3 class="text-base font-bold">${formatDisplayDate(selectedPerDate)}</h3>
+                    <p class="text-xs t-muted">Tap chips to log your morning, mood, emotions, people & self-care.</p>
+                  </div>
+                  <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer px-3 py-1.5 rounded-lg t-btn-soft">
+                    <input type="checkbox" id="perReviewedCb" ${d.reviewed?'checked':''} class="w-4 h-4" />
+                    <span>Day Reviewed</span>
+                  </label>
+                </div>
+
+                <!-- Overall Mood -->
+                <div class="space-y-2">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider t-muted">Overall Mood</h4>
+                  <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                    ${MOOD_OPTIONS.map(m => `
+                      <button type="button" data-per-mood="${m.id}" class="p-2.5 rounded-xl border text-center transition-all ${d.mood===m.id ? 't-btn-primary border-transparent shadow-sm' : 't-surface hover:border-pink-400'}">
+                        <div class="text-lg">${m.icon}</div>
+                        <div class="text-[11px] font-semibold mt-0.5">${m.label}</div>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Tappable Chip Groups -->
+                ${renderChipGroup('Morning Check-In', 'morning', DEFAULT_MORNING_CHIPS, d.morning)}
+                ${renderChipGroup('Emotions Felt', 'emotions', DEFAULT_EMOTION_CHIPS, d.emotions)}
+                ${renderChipGroup('People & Connections', 'people', DEFAULT_PEOPLE_CHIPS, d.people)}
+                ${renderChipGroup('Self-Care & Wellness', 'selfCare', DEFAULT_SELFCARE_CHIPS, d.selfCare)}
+
+                <!-- Synced Daily Habits -->
+                <div class="space-y-2.5 pt-3 border-t t-border">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider t-muted">Daily Habits (${getPerHabitPct(selectedPerDate)}%)</h4>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${appState.habits.map(h => {
+                      const active = Boolean(d.habits && d.habits[h.id]);
+                      return `<button type="button" data-per-habit="${h.id}" class="chip-btn ${active?'active':''}">${active ? '✓ ' : ''}${escapeHtml(h.name)}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Evening Reflection Prompts -->
+                <div class="space-y-3 pt-3 border-t t-border">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider t-muted">Evening Reflection</h4>
+                  <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="text-[11px] t-muted block mb-1">1. Something meaningful today</label>
+                      <textarea data-per-q="q1" rows="2" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(d.q1 || '')}</textarea>
+                    </div>
+                    <div>
+                      <label class="text-[11px] t-muted block mb-1">2. What challenged me?</label>
+                      <textarea data-per-q="q2" rows="2" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(d.q2 || '')}</textarea>
+                    </div>
+                    <div>
+                      <label class="text-[11px] t-muted block mb-1">3. What did I learn?</label>
+                      <textarea data-per-q="q3" rows="2" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(d.q3 || '')}</textarea>
+                    </div>
+                    <div>
+                      <label class="text-[11px] t-muted block mb-1">4. One gentle intention for tomorrow</label>
+                      <textarea data-per-q="q4" rows="2" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(d.q4 || '')}</textarea>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="text-[11px] t-muted block mb-1">Free Journal Notes</label>
+                    <textarea id="perNotesInp" rows="3" placeholder="Write freely..." class="w-full t-input px-3 py-2 text-xs">${escapeHtml(d.notes || '')}</textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('perModeCal').onclick = () => { perDateViewMode = 'calendar'; renderPerDaily(); };
+      document.getElementById('perModeList').onclick = () => { perDateViewMode = 'list'; renderPerDaily(); };
+      const mSel = document.getElementById('perCalMonthSel');
+      if (mSel) mSel.onchange = () => { selectedPerCalMonth = mSel.value; renderPerDaily(); };
+      const jt = document.getElementById('perJumpToday');
+      if (jt) jt.onclick = () => { selectedPerDate = getRealTodayKey(); selectedPerCalMonth = selectedPerDate.slice(0, 7); renderPerDaily(); };
+
+      view.querySelectorAll('button[data-cal-date]').forEach(b => {
+        b.onclick = () => { selectedPerDate = b.dataset.calDate; selectedPerCalMonth = selectedPerDate.slice(0, 7); renderPerDaily(); };
+      });
+      document.getElementById('perReviewedCb').onchange = (e) => { d.reviewed = e.target.checked; saveState(); };
+
+      view.querySelectorAll('button[data-per-mood]').forEach(b => {
+        b.onclick = () => { d.mood = b.dataset.perMood; saveState(); renderPerDaily(); };
+      });
+      view.querySelectorAll('button[data-chip-group]').forEach(b => {
+        b.onclick = () => {
+          const grp = b.dataset.chipGroup;
+          const val = b.dataset.chipVal;
+          const arr = d[grp];
+          const idx = arr.indexOf(val);
+          if (idx >= 0) arr.splice(idx, 1); else arr.push(val);
+          saveState(); renderPerDaily();
+        };
+      });
+      view.querySelectorAll('button[data-add-chip]').forEach(b => {
+        b.onclick = () => {
+          const grp = b.dataset.addChip;
+          const ov = document.getElementById('modalOverlay');
+          document.getElementById('modalTitle').textContent = 'Add Custom Chip';
+          document.getElementById('modalMessage').innerHTML = `<input type="text" id="customChipPromptInp" placeholder="Enter new tag..." class="w-full t-input px-3 py-2 text-xs mt-1" />`;
+          ov.classList.remove('hidden'); ov.classList.add('flex');
+          const inp = document.getElementById('customChipPromptInp');
+          setTimeout(() => inp && inp.focus(), 50);
+          const close = () => { ov.classList.add('hidden'); ov.classList.remove('flex'); };
+          document.getElementById('modalCancelBtn').onclick = close;
+          document.getElementById('modalConfirmBtn').onclick = () => {
+            const v = inp.value.trim();
+            if (v) {
+              if (!appState.customChips[grp].includes(v)) appState.customChips[grp].push(v);
+              if (!d[grp].includes(v)) d[grp].push(v);
+              saveState();
+            }
+            close();
+            renderPerDaily();
+          };
+        };
+      });
+      view.querySelectorAll('button[data-per-habit]').forEach(b => {
+        b.onclick = () => {
+          const hid = b.dataset.perHabit;
+          d.habits[hid] = !d.habits[hid];
+          saveState(); renderPerDaily();
+        };
+      });
+      view.querySelectorAll('textarea[data-per-q]').forEach(t => { t.oninput = () => { d[t.dataset.perQ] = t.value; saveState(); }; });
+      document.getElementById('perNotesInp').oninput = (e) => { d.notes = e.target.value; saveState(); };
+    }
+
+    /* =========================================================================
+       14. PERSONAL VIEW 3: MOOD TRACKER DASHBOARD + YEAR IN PIXELS
+       ========================================================================= */
+    function renderPerMood() {
+      const todayKey = getRealTodayKey();
+      const todayIdx = ALL_DATES.indexOf(todayKey);
+      let sliceDates = ALL_DATES;
+      if (moodTimeframe === '14d') sliceDates = ALL_DATES.slice(Math.max(0, todayIdx - 13), todayIdx + 1);
+      if (moodTimeframe === '30d') sliceDates = ALL_DATES.slice(Math.max(0, todayIdx - 29), todayIdx + 1);
+      if (moodTimeframe === '90d') sliceDates = ALL_DATES.slice(Math.max(0, todayIdx - 89), todayIdx + 1);
+
+      const logged = sliceDates.map(k => ({ k, d: appState.perDaily[k] })).filter(x => x.d && x.d.mood);
+      const avgScore = logged.length ? (logged.reduce((s, x) => s + (MOOD_OPTIONS.find(m => m.id === x.d.mood)?.score || 3), 0) / logged.length).toFixed(1) : '0.0';
+
+      const countMap = (field) => {
+        const m = {};
+        logged.forEach(x => (x.d[field] || []).forEach(v => { m[v] = (m[v] || 0) + 1; }));
+        return Object.entries(m).sort((a, b) => b[1] - a[1]);
+      };
+      const topEmotions = countMap('emotions').slice(0, 6);
+      const topSelfCare = countMap('selfCare').slice(0, 6);
+      const topPeople   = countMap('people').slice(0, 1);
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b t-border pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest t-accent font-semibold">Emotional Intelligence & Patterns</p>
+              <h2 class="text-2xl font-bold tracking-tight">Mood Tracker Dashboard</h2>
+            </div>
+            <div class="flex gap-1.5">
+              ${[['14d','14 Days'],['30d','30 Days'],['90d','90 Days'],['all','Full 2027']].map(([id,lbl]) => `
+                <button data-mtf="${id}" class="px-3 py-1.5 rounded-lg text-xs font-medium ${moodTimeframe===id?'t-btn-primary':'t-btn-ghost'}">${lbl}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="t-card rounded-xl p-4"><p class="text-[11px] t-muted">Avg Mood Score</p><p class="text-xl font-bold mt-1 t-accent">${avgScore} / 5.0</p></div>
+            <div class="t-card rounded-xl p-4"><p class="text-[11px] t-muted">Days Logged</p><p class="text-xl font-bold mt-1">${logged.length}</p></div>
+            <div class="t-card rounded-xl p-4"><p class="text-[11px] t-muted">Top Emotion</p><p class="text-xl font-bold mt-1 truncate">${topEmotions[0] ? escapeHtml(topEmotions[0][0]) : '—'}</p></div>
+            <div class="t-card rounded-xl p-4"><p class="text-[11px] t-muted">Most Connected</p><p class="text-xl font-bold mt-1 truncate">${topPeople[0] ? escapeHtml(topPeople[0][0]) : '—'}</p></div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-5">
+            <div class="t-card rounded-xl p-5"><h3 class="text-sm font-semibold mb-3">Mood Score Trend</h3><div class="h-56"><canvas id="chartMoodLine"></canvas></div></div>
+            <div class="t-card rounded-xl p-5"><h3 class="text-sm font-semibold mb-3">Mood Distribution</h3><div class="h-56"><canvas id="chartMoodPie"></canvas></div></div>
+            <div class="t-card rounded-xl p-5"><h3 class="text-sm font-semibold mb-3">Most Frequent Emotions</h3><div class="h-56"><canvas id="chartTopEmo"></canvas></div></div>
+            <div class="t-card rounded-xl p-5"><h3 class="text-sm font-semibold mb-3">Top Self-Care Activities</h3><div class="h-56"><canvas id="chartTopCare"></canvas></div></div>
+          </div>
+
+          <!-- 375-Day Year in Pixels -->
+          <div class="t-card rounded-xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold">375-Day Year in Pixels (22 Dec 2026 – 31 Dec 2027)</h3>
+              <div class="flex flex-wrap gap-2 text-[10px]">
+                ${MOOD_OPTIONS.map(m => `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs" style="background:${m.color}"></span>${m.label}</span>`).join('')}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              ${ALL_DATES.map(k => {
+                const entry = appState.perDaily[k];
+                const mo = entry ? MOOD_OPTIONS.find(m => m.id === entry.mood) : null;
+                const bg = mo ? mo.color : '#fce7f3';
+                const tip = `${formatDisplayDate(k)}<br>${mo ? `${mo.icon} ${mo.label}` : 'No mood logged'}`;
+                return `<button data-pixel-date="${k}" data-tip="${escapeHtml(tip)}" class="w-3.5 h-3.5 rounded-[3px] transition-transform hover:scale-125" style="background:${bg}"></button>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      view.querySelectorAll('button[data-mtf]').forEach(b => { b.onclick = () => { moodTimeframe = b.dataset.mtf; renderPerMood(); }; });
+      view.querySelectorAll('button[data-pixel-date]').forEach(b => {
+        b.onmouseenter = (e) => showTooltip(e, b.dataset.tip);
+        b.onmouseleave = hideTooltip;
+        b.onclick = () => { selectedPerDate = b.dataset.pixelDate; selectedPerCalMonth = selectedPerDate.slice(0, 7); activeView = 'per-daily'; renderApp(); };
+      });
+
+      const pinkGrid = 'rgba(219,39,119,0.08)';
+      const pinkTick = '#6b4c5a';
+      const opts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { color: pinkGrid }, ticks: { color: pinkTick, font: { size: 10 } } }, y: { grid: { color: pinkGrid }, ticks: { color: pinkTick, font: { size: 10 } } } } };
+
+      activeCharts.push(new Chart(document.getElementById('chartMoodLine'), {
+        type: 'line',
+        data: {
+          labels: logged.length ? logged.map(x => x.k.slice(5)) : ['No Data'],
+          datasets: [{ label: 'Mood', data: logged.length ? logged.map(x => MOOD_OPTIONS.find(m => m.id === x.d.mood)?.score || 3) : [0], borderColor: '#db2777', backgroundColor: 'rgba(219,39,119,0.12)', fill: true, tension: 0.3 }]
+        },
+        options: { ...opts, scales: { ...opts.scales, y: { ...opts.scales.y, min: 0, max: 5 } } }
+      }));
+
+      activeCharts.push(new Chart(document.getElementById('chartMoodPie'), {
+        type: 'doughnut',
+        data: {
+          labels: MOOD_OPTIONS.map(m => m.label),
+          datasets: [{ data: MOOD_OPTIONS.map(m => logged.filter(x => x.d.mood === m.id).length), backgroundColor: MOOD_OPTIONS.map(m => m.color), borderWidth: 1 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: pinkTick, font: { size: 11 } } } } }
+      }));
+
+      activeCharts.push(new Chart(document.getElementById('chartTopEmo'), {
+        type: 'bar',
+        data: { labels: topEmotions.length ? topEmotions.map(x => x[0]) : ['None'], datasets: [{ data: topEmotions.length ? topEmotions.map(x => x[1]) : [0], backgroundColor: '#ec4899', borderRadius: 6 }] },
+        options: opts
+      }));
+
+      activeCharts.push(new Chart(document.getElementById('chartTopCare'), {
+        type: 'bar',
+        data: { labels: topSelfCare.length ? topSelfCare.map(x => x[0]) : ['None'], datasets: [{ data: topSelfCare.length ? topSelfCare.map(x => x[1]) : [0], backgroundColor: '#be185d', borderRadius: 6 }] },
+        options: opts
+      }));
+    }
+
+    /* =========================================================================
+       15. PERSONAL VIEW 4: HABITS & FULL-YEAR HEATMAP (GITHUB STYLE)
+       ========================================================================= */
+    function renderPerHabits() {
+      const monthOptions = ['2026-12', ...MONTHS_2027.map((_, i) => `2027-${String(i + 1).padStart(2, '0')}`)];
+      const monthDates = ALL_DATES.filter(k => k.startsWith(selectedHabitMonth));
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b t-border pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest t-accent font-semibold">Full-Year Consistency</p>
+              <h2 class="text-2xl font-bold tracking-tight">Habits & 2027 Heatmap</h2>
+            </div>
+            <select id="heatmapFilterSel" class="t-input px-3 py-1.5 text-xs font-semibold">
+              <option value="ALL" ${heatmapHabitFilter==='ALL'?'selected':''}>All Habits Combined</option>
+              ${appState.habits.map(h => `<option value="${h.id}" ${heatmapHabitFilter===h.id?'selected':''}>${escapeHtml(h.name)}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- GitHub-Style 54-Week Full-Year Heatmap -->
+          <div class="t-card rounded-xl p-5 space-y-3 overflow-x-auto">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Full-Year Habit Heatmap (22 Dec 2026 – 31 Dec 2027)</h3>
+              <div class="flex items-center gap-1.5 text-[10px] t-muted">
+                <span>Less</span>
+                <span class="w-3 h-3 rounded-[2px]" style="background:#fce7f3"></span>
+                <span class="w-3 h-3 rounded-[2px]" style="background:#f9a8d4"></span>
+                <span class="w-3 h-3 rounded-[2px]" style="background:#f472b6"></span>
+                <span class="w-3 h-3 rounded-[2px]" style="background:#db2777"></span>
+                <span class="w-3 h-3 rounded-[2px]" style="background:#9d174d"></span>
+                <span>More</span>
+              </div>
+            </div>
+            <div class="inline-flex gap-1 py-1">
+              ${ALL_WEEKS.map(w => `
+                <div class="flex flex-col gap-1">
+                  ${w.dates.map(k => {
+                    let pct = 0;
+                    if (heatmapHabitFilter === 'ALL') {
+                      pct = getPerHabitPct(k);
+                    } else {
+                      pct = (appState.perDaily[k]?.habits?.[heatmapHabitFilter]) ? 100 : 0;
+                    }
+                    const bg = pct === 0 ? '#fce7f3' : pct < 35 ? '#f9a8d4' : pct < 65 ? '#f472b6' : pct < 90 ? '#db2777' : '#9d174d';
+                    const tip = `${formatDisplayDate(k)}<br>Completion: <strong>${pct}%</strong>`;
+                    return `<button data-hm-date="${k}" data-tip="${escapeHtml(tip)}" class="w-3 h-3 rounded-[2px] hover:scale-125 transition-transform" style="background:${bg}"></button>`;
+                  }).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Manage Habits + Monthly Quick Matrix -->
+          <div class="t-card rounded-xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <form id="addHabitForm" class="flex gap-2">
+                <input type="text" id="newHabitName" placeholder="Add a new daily habit..." class="t-input px-3 py-1.5 text-xs w-56" />
+                <button type="submit" class="px-3.5 py-1.5 rounded-lg t-btn-primary text-xs font-semibold">+ Add Habit</button>
+              </form>
+              <select id="habitMonthSel" class="t-input px-3 py-1.5 text-xs font-semibold">
+                ${monthOptions.map(ym => `<option value="${ym}" ${ym===selectedHabitMonth?'selected':''}>${ym}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="border-b t-border t-muted text-[10px]">
+                    <th class="py-2 pr-3 text-left min-w-[160px]">Habit (Streak)</th>
+                    ${monthDates.map(k => `<th class="px-1 py-2 text-center">${k.slice(8)}</th>`).join('')}
+                    <th class="py-2 pl-2"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y t-border">
+                  ${appState.habits.map(h => `
+                    <tr>
+                      <td class="py-2 pr-3 font-medium">
+                        <div>${escapeHtml(h.name)}</div>
+                        <div class="text-[10px] t-accent">🔥 ${getHabitStreak(h.id)}d streak</div>
+                      </td>
+                      ${monthDates.map(k => {
+                        const checked = Boolean(appState.perDaily[k]?.habits?.[h.id]);
+                        return `<td class="px-1 py-2 text-center"><input type="checkbox" data-hm-cb="${h.id}|${k}" ${checked?'checked':''} class="w-3.5 h-3.5" /></td>`;
+                      }).join('')}
+                      <td class="py-2 pl-2 text-right"><button data-hab-del="${h.id}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('heatmapFilterSel').onchange = (e) => { heatmapHabitFilter = e.target.value; renderPerHabits(); };
+      document.getElementById('habitMonthSel').onchange = (e) => { selectedHabitMonth = e.target.value; renderPerHabits(); };
+      document.getElementById('addHabitForm').onsubmit = (e) => {
+        e.preventDefault();
+        const name = document.getElementById('newHabitName').value.trim();
+        if (!name) return;
+        appState.habits.push({ id: uid('h'), name });
+        saveState(); renderPerHabits();
+      };
+      view.querySelectorAll('button[data-hm-date]').forEach(b => {
+        b.onmouseenter = (e) => showTooltip(e, b.dataset.tip);
+        b.onmouseleave = hideTooltip;
+        b.onclick = () => { selectedPerDate = b.dataset.hmDate; selectedPerCalMonth = selectedPerDate.slice(0, 7); activeView = 'per-daily'; renderApp(); };
+      });
+      view.querySelectorAll('input[data-hm-cb]').forEach(cb => {
+        cb.onchange = () => {
+          const [hid, k] = cb.dataset.hmCb.split('|');
+          getPerDay(k).habits[hid] = cb.checked;
+          saveState(); renderPerHabits();
+        };
+      });
+      view.querySelectorAll('button[data-hab-del]').forEach(b => {
+        b.onclick = () => { appState.habits = appState.habits.filter(x => x.id !== b.dataset.habDel); saveState(); renderPerHabits(); };
+      });
+    }
+
+    /* =========================================================================
+       16. PERSONAL VIEW 5: PERSONAL GOALS & REVIEWS
+       ========================================================================= */
+    function renderPerGoals() {
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6 max-w-3xl">
+          <div class="border-b t-border pb-4">
+            <p class="text-xs uppercase tracking-widest t-accent font-semibold">2027 Personal Development</p>
+            <h2 class="text-2xl font-bold tracking-tight">Personal Goals</h2>
+          </div>
+
+          <form id="addPerGoalForm" class="t-card rounded-xl p-4 flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="newPerGoalTitle" placeholder="Add a personal growth goal..." required class="flex-1 t-input px-3 py-2 text-xs" />
+            <input type="date" id="newPerGoalDate" value="2027-12-31" class="t-input px-3 py-2 text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-lg t-btn-primary text-xs font-semibold">+ Add Goal</button>
+          </form>
+
+          <div class="space-y-3">
+            ${appState.perGoals.map(g => `
+              <div class="t-card rounded-xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-semibold">${escapeHtml(g.title)}</h3>
+                    <p class="text-[11px] t-muted">Target: ${escapeHtml(g.deadline || '2027-12-31')}</p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="text-sm font-bold t-accent">${g.progress}%</span>
+                    <button data-pg-del="${g.id}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>
+                <input type="range" min="0" max="100" step="5" data-pg-rng="${g.id}" value="${g.progress}" class="w-full" />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('addPerGoalForm').onsubmit = (e) => {
+        e.preventDefault();
+        appState.perGoals.push({ id: uid('pg'), title: document.getElementById('newPerGoalTitle').value.trim(), deadline: document.getElementById('newPerGoalDate').value, progress: 0 });
+        saveState(); renderPerGoals();
+      };
+      view.querySelectorAll('input[data-pg-rng]').forEach(r => {
+        r.oninput = () => {
+          const g = appState.perGoals.find(x => x.id === r.dataset.pgRng);
+          if (g) g.progress = Number(r.value);
+          saveState(); renderPerGoals();
+        };
+      });
+      view.querySelectorAll('button[data-pg-del]').forEach(b => {
+        b.onclick = () => { appState.perGoals = appState.perGoals.filter(x => x.id !== b.dataset.pgDel); saveState(); renderPerGoals(); };
+      });
+    }
+
+    function renderPerReviews() {
+      const wk = appState.weeklyReviews[selectedWeekId] || (appState.weeklyReviews[selectedWeekId] = { wins: '', mistake: '', nextFocus: '' });
+      const ym = selectedPerCalMonth;
+      const mo = appState.monthlyReviews[ym] || (appState.monthlyReviews[ym] = { achievements: '', improve: '' });
+      const monthOptions = ['2026-12', ...MONTHS_2027.map((_, i) => `2027-${String(i + 1).padStart(2, '0')}`)];
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6 max-w-3xl">
+          <div class="border-b t-border pb-4">
+            <p class="text-xs uppercase tracking-widest t-accent font-semibold">Zoom Out & Reflect</p>
+            <h2 class="text-2xl font-bold tracking-tight">Weekly & Monthly Reviews</h2>
+          </div>
+
+          <div class="t-card rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Weekly Reflection</h3>
+              <select id="revWkSel" class="t-input px-2.5 py-1.5 text-xs">
+                ${ALL_WEEKS.map(w => `<option value="${w.id}" ${w.id===selectedWeekId?'selected':''}>${w.label}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="text-[11px] t-muted block mb-1">Weekly Wins & Highlights</label><textarea id="revWkWins" rows="2" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(wk.wins)}</textarea></div>
+            <div><label class="text-[11px] t-muted block mb-1">Biggest Lesson / Mistake</label><textarea id="revWkMistake" rows="2" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(wk.mistake)}</textarea></div>
+            <div><label class="text-[11px] t-muted block mb-1">Focus for Next Week</label><textarea id="revWkNext" rows="2" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(wk.nextFocus)}</textarea></div>
+          </div>
+
+          <div class="t-card rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Monthly Reflection</h3>
+              <select id="revMoSel" class="t-input px-2.5 py-1.5 text-xs">
+                ${monthOptions.map(m => `<option value="${m}" ${m===ym?'selected':''}>${m}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="text-[11px] t-muted block mb-1">Major Achievements This Month</label><textarea id="revMoAch" rows="3" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(mo.achievements)}</textarea></div>
+            <div><label class="text-[11px] t-muted block mb-1">Areas to Improve Next Month</label><textarea id="revMoImp" rows="3" class="w-full t-input px-3 py-2 text-xs">${escapeHtml(mo.improve)}</textarea></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('revWkSel').onchange = (e) => { selectedWeekId = e.target.value; renderPerReviews(); };
+      document.getElementById('revMoSel').onchange = (e) => { selectedPerCalMonth = e.target.value; renderPerReviews(); };
+      document.getElementById('revWkWins').oninput = (e) => { wk.wins = e.target.value; saveState(); };
+      document.getElementById('revWkMistake').oninput = (e) => { wk.mistake = e.target.value; saveState(); };
+      document.getElementById('revWkNext').oninput = (e) => { wk.nextFocus = e.target.value; saveState(); };
+      document.getElementById('revMoAch').oninput = (e) => { mo.achievements = e.target.value; saveState(); };
+      document.getElementById('revMoImp').oninput = (e) => { mo.improve = e.target.value; saveState(); };
+    }
+
+    /* =========================================================================
+       17. SETTINGS & BACKUP (CLOUD SYNC + JSON + 4 CSV EXPORTS)
+       ========================================================================= */
+    function renderSettings() {
+      const savedCloud = getSavedCloudSettings();
+      const resolved = resolveActiveFirebaseConfig();
+      const prettyCfg = savedCloud.config ? JSON.stringify(savedCloud.config, null, 2) : '';
+
+      const view = document.getElementById('appView');
+      view.innerHTML = `
+        <div class="space-y-6 max-w-2xl">
+          <div class="border-b t-border pb-5">
+            <p class="text-xs uppercase tracking-widest t-muted mb-1">Data Persistence & Portability</p>
+            <h2 class="text-2xl font-semibold tracking-tight">Settings & Backup</h2>
+          </div>
+
+          <!-- Cloud Sync Setup Panel -->
+          <div class="t-card rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold">Firebase Cloud Sync (PC & iPhone)</h3>
+                <p class="text-xs t-muted mt-0.5">Connect your free Firebase project to sync every change in real time across devices.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${isCloudConnected ? 't-btn-primary' : 't-btn-ghost'}">
+                ${isCloudConnected ? 'Connected' : (resolved.source === 'none' ? 'Local Only' : 'Connecting')}
+              </span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label class="text-xs t-muted block mb-1.5">Personal Sync Room ID (use the exact same ID on PC & iPhone)</label>
+                <input type="text" id="cloudSyncIdInp" value="${escapeHtml(savedCloud.syncId || DEFAULT_SYNC_ROOM)}" placeholder="aryan-2027-private" class="w-full t-input px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="text-xs t-muted block mb-1.5">Firebase Config JSON (paste from Firebase Console → Project Settings)</label>
+                <textarea id="cloudCfgJsonInp" rows="5" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}' class="w-full t-input px-3 py-2 text-xs font-mono">${escapeHtml(prettyCfg)}</textarea>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button id="connectCloudBtn" class="px-4 py-2 rounded-lg t-btn-primary text-xs font-semibold">Connect & Sync</button>
+                <button id="forceSyncNowBtn" class="px-4 py-2 rounded-lg t-btn-soft text-xs font-medium">Sync Now</button>
+                <button id="disconnectCloudBtn" class="px-4 py-2 rounded-lg t-btn-ghost text-xs font-medium">Disconnect</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-card rounded-xl p-5 space-y-4">
+            <h3 class="text-sm font-semibold">Full Backup & Restore (JSON)</h3>
+            <p class="text-xs t-muted leading-relaxed">All Professional and Personal data is automatically cached in your browser's Local Storage for instant offline access. Export a JSON backup regularly as an extra safety copy.</p>
+            <div class="flex flex-wrap gap-3">
+              <button id="exportJsonBtn" class="px-4 py-2 rounded-lg t-btn-primary text-xs font-semibold">Export JSON Backup</button>
+              <label class="px-4 py-2 rounded-lg t-btn-ghost text-xs font-medium cursor-pointer">
+                <span>Import JSON Backup</span>
+                <input type="file" id="importJsonInput" accept=".json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="t-card rounded-xl p-5 space-y-4">
+            <h3 class="text-sm font-semibold">Export Spreadsheets (CSV)</h3>
+            <div class="flex flex-wrap gap-3">
+              <button id="expProDailyCsv" class="px-4 py-2 rounded-lg t-btn-ghost text-xs font-medium">Pro Daily Tasks CSV</button>
+              <button id="expCrmCsv" class="px-4 py-2 rounded-lg t-btn-ghost text-xs font-medium">Agency CRM CSV</button>
+              <button id="expTradeCsv" class="px-4 py-2 rounded-lg t-btn-ghost text-xs font-medium">Trading Journal CSV</button>
+              <button id="expPerMoodCsv" class="px-4 py-2 rounded-lg t-btn-ghost text-xs font-medium">Personal Mood & Reflections CSV</button>
+            </div>
+          </div>
+
+          <div class="t-card rounded-xl p-5 space-y-3" style="border-color: rgba(244,63,94,0.35);">
+            <h3 class="text-sm font-semibold" style="color: #f43f5e;">Danger Zone</h3>
+            <p class="text-xs t-muted">Clear all Professional and Personal records and reset to a clean 2027 starting state.</p>
+            <button id="resetAllBtn" class="px-4 py-2 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-700 text-white">Clear All Data</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('connectCloudBtn').onclick = () => {
+        const syncId = document.getElementById('cloudSyncIdInp').value.trim() || DEFAULT_SYNC_ROOM;
+        const rawJson = document.getElementById('cloudCfgJsonInp').value.trim();
+        let cfg = null;
+        if (rawJson) {
+          try {
+            const cleaned = rawJson.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}');
+            cfg = JSON.parse(cleaned);
+            if (!isValidFirebaseConfig(cfg)) throw new Error('Missing apiKey or projectId');
+          } catch {
+            showToast('Invalid Firebase Config format. Paste the {...} block.');
+            return;
+          }
+        }
+        saveCloudSettings(cfg, syncId);
+        initCloudSync();
+        showToast('Connecting to Firebase Cloud...');
+      };
+      document.getElementById('forceSyncNowBtn').onclick = () => {
+        if (!fbDocRef) { showToast('Connect Firebase Cloud first.'); return; }
+        pushToCloudNow();
+        showToast('Force synced to Cloud.');
+      };
+      document.getElementById('disconnectCloudBtn').onclick = () => {
+        if (cloudUnsubscribe) { cloudUnsubscribe(); cloudUnsubscribe = null; }
+        fbDb = null; fbDocRef = null; isCloudConnected = false;
+        localStorage.removeItem(CLOUD_CFG_STORAGE_KEY);
+        updateCloudUI('local', 'Local Only — Setup Sync');
+        showToast('Disconnected from Cloud. Running locally.');
+        renderSettings();
+      };
+
+      document.getElementById('exportJsonBtn').onclick = () => {
+        downloadFile(`aryan-2027-master-backup-${getRealTodayKey()}.json`, JSON.stringify(appState, null, 2), 'application/json');
+        showToast('Full JSON backup exported.');
+      };
+      document.getElementById('importJsonInput').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            appState = {
+              ...createDefaultState(),
+              ...parsed,
+              monthlyGoals: { ...createDefaultMonthlyGoals(), ...(parsed.monthlyGoals || {}) },
+              customChips: { morning: [], emotions: [], people: [], selfCare: [], ...(parsed.customChips || {}) }
+            };
+            saveState(); renderApp(); showToast('Backup restored successfully.');
+          } catch { showToast('Invalid JSON backup file.'); }
+        };
+        reader.readAsText(file);
+      };
+
+      document.getElementById('expProDailyCsv').onclick = () => {
+        const rows = [['Date','Completed','Total','Outreach','AgencyHrs','ContentHrs','TradingHrs']];
+        ALL_DATES.forEach(k => {
+          const d = appState.proDaily[k];
+          if (d) { const p = getProDayProgress(k); rows.push([k, p.done, p.total, d.outreach||0, d.agencyHrs||0, d.contentHrs||0, d.tradingHrs||0]); }
+        });
+        downloadFile('pro-daily-2027.csv', rows.map(r => r.join(',')).join('\n'), 'text/csv');
+      };
+      document.getElementById('expCrmCsv').onclick = () => {
+        const rows = [['Name','Niche','Handle','Date','Stage','Value','Payment','Collected']];
+        appState.crm.forEach(l => rows.push([`"${l.name}"`, l.niche, l.handle, l.contactDate, l.stage, l.value, l.payStatus, calcCollectedRev(l)]));
+        downloadFile('agency-crm-2027.csv', rows.map(r => r.join(',')).join('\n'), 'text/csv');
+      };
+      document.getElementById('expTradeCsv').onclick = () => {
+        const rows = [['Date','Market','Instrument','Dir','Qty','Entry','SL','Exit','Fees','NetPnL','RuleFollowed']];
+        appState.trades.forEach(t => rows.push([t.date, t.market, t.instrument, t.dir, t.qty, t.entry, t.sl, t.exit, t.fees, calcTradeMetrics(t).pnl, t.ruleFollowed]));
+        downloadFile('trading-journal-2027.csv', rows.map(r => r.join(',')).join('\n'), 'text/csv');
+      };
+      document.getElementById('expPerMoodCsv').onclick = () => {
+        const rows = [['Date','Mood','HabitPct','Morning','Emotions','People','SelfCare']];
+        ALL_DATES.forEach(k => {
+          const d = appState.perDaily[k];
+          if (d && (d.mood || d.reviewed)) rows.push([k, d.mood, getPerHabitPct(k), `"${d.morning.join('; ')}"`, `"${d.emotions.join('; ')}"`, `"${d.people.join('; ')}"`, `"${d.selfCare.join('; ')}"`]);
+        });
+        downloadFile('personal-mood-2027.csv', rows.map(r => r.join(',')).join('\n'), 'text/csv');
+      };
+
+      document.getElementById('resetAllBtn').onclick = () => {
+        showConfirmModal('Reset All 2027 Data?', 'This will permanently erase all Professional and Personal logs, CRM leads, trades, and moods. Export a JSON backup first if needed.', () => {
+          appState = createDefaultState();
+          saveState();
+          renderApp();
+          showToast('All data cleared.');
+        });
+      };
+    }
+
+    /* =========================================================================
+       18. MAIN ROUTER & INITIALIZATION
+       ========================================================================= */
+    function renderApp() {
+      destroyCharts();
+      renderSidebar();
+      switch (activeView) {
+        case 'pro-dashboard': renderProDashboard(); break;
+        case 'pro-daily':     renderProDaily(); break;
+        case 'pro-weekly':    renderProWeekly(); break;
+        case 'pro-crm':       renderProCrm(); break;
+        case 'pro-content':   renderProContent(); break;
+        case 'pro-trading':   renderProTrading(); break;
+        case 'pro-finance':   renderProFinance(); break;
+        case 'per-dashboard': renderPerDashboard(); break;
+        case 'per-daily':     renderPerDaily(); break;
+        case 'per-mood':      renderPerMood(); break;
+        case 'per-habits':    renderPerHabits(); break;
+        case 'per-goals':     renderPerGoals(); break;
+        case 'per-reviews':   renderPerReviews(); break;
+        case 'settings':      renderSettings(); break;
+        default:              renderProDashboard(); break;
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.onload = function () {
+      renderApp();
+      initCloudSync();
+    };
+  </script>
+</body>
+</html>
